@@ -21,6 +21,8 @@
 
 **Requirements:** THEME-01, THEME-03
 
+**Plans:** 1 plan
+
 **Success Criteria:**
 1. `@import "@catppuccin/tailwindcss/frappe.css"` 添加到 index.css，`wails dev` 无错误
 2. ctp-* Tailwind 工具类可在浏览器 DevTools 中解析为有效 CSS 颜色值
@@ -28,6 +30,9 @@
 4. 构建产物与 Catppuccin 包无 import 错误
 
 **Risk:** 中 — @variant dark 可能与 .dark class 不兼容
+
+**Plans:**
+- [ ] 01-01-PLAN.md — Add frappe.css import, add verification elements, verify with DevTools, document FLAG-A result
 
 ---
 
@@ -126,7 +131,7 @@ Phase 4 也可与 Phase 3 并行（互相独立）
 
 | Phase | Status | Started | Completed |
 |-------|--------|---------|-----------|
-| 1 | Not started | — | — |
+| 1 | Planned (1 plan) | — | — |
 | 2 | Not started | — | — |
 | 3 | Not started | — | — |
 | 4 | Not started | — | — |
