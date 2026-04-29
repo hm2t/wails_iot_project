@@ -21,5 +21,7 @@ function App() {
                 <div className="size-20 bg-ctp-crust rounded-lg border border-border flex items-center justify-center text-xs text-white">ctp-crust</div>
             </div>
         </div>
+    )
+}
 
 export default App
