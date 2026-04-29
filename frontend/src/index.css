@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+    font-family: "Nunito";
+    font-style: normal;
+    font-weight: 400;
+    src: local(""),
+    url("assets/fonts/nunito-v16-latin-regular.woff2") format("woff2");
+}
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Nunito', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #eff1f5;
+    --foreground: #4c4f69;
+    --card: #e6e9ef;
+    --card-foreground: #4c4f69;
+    --popover: #e6e9ef;
+    --popover-foreground: #4c4f69;
+    --primary: #1e66f5;
+    --primary-foreground: #eff1f5;
+    --secondary: #ccd0da;
+    --secondary-foreground: #4c4f69;
+    --muted: #ccd0da;
+    --muted-foreground: #6c6f85;
+    --accent: #ccd0da;
+    --accent-foreground: #4c4f69;
+    --destructive: #d20f39;
+    --border: #ccd0da;
+    --input: #ccd0da;
+    --ring: #1e66f5;
+    --chart-1: #8839ef;
+    --chart-2: #40a02b;
+    --chart-3: #fe640b;
+    --chart-4: #04a5e5;
+    --chart-5: #df8e1d;
+    --radius: 0.625rem;
+    --sidebar: #e6e9ef;
+    --sidebar-foreground: #4c4f69;
+    --sidebar-primary: #1e66f5;
+    --sidebar-primary-foreground: #eff1f5;
+    --sidebar-accent: #ccd0da;
+    --sidebar-accent-foreground: #4c4f69;
+    --sidebar-border: #ccd0da;
+    --sidebar-ring: #1e66f5;
+}
+
+.dark {
+    --background: #303446;
+    --foreground: #c6d0f5;
+    --card: #414559;
+    --card-foreground: #c6d0f5;
+    --popover: #414559;
+    --popover-foreground: #c6d0f5;
+    --primary: #8caaee;
+    --primary-foreground: #232634;
+    --secondary: #51576d;
+    --secondary-foreground: #c6d0f5;
+    --muted: #414559;
+    --muted-foreground: #a5adce;
+    --accent: #51576d;
+    --accent-foreground: #c6d0f5;
+    --destructive: #e78284;
+    --border: #51576d;
+    --input: #51576d;
+    --ring: #8caaee;
+    --chart-1: #ca9ee6;
+    --chart-2: #a6d189;
+    --chart-3: #ef9f76;
+    --chart-4: #99d1db;
+    --chart-5: #e5c890;
+    --sidebar: #292c3c;
+    --sidebar-foreground: #c6d0f5;
+    --sidebar-primary: #8caaee;
+    --sidebar-primary-foreground: #232634;
+    --sidebar-accent: #414559;
+    --sidebar-accent-foreground: #c6d0f5;
+    --sidebar-border: #51576d;
+    --sidebar-ring: #8caaee;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
