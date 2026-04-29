@@ -42,8 +42,7 @@
 
 **Requirements:** THEME-02, THEME-04, STRUCT-01, CODE-02
 
-**UI hint:** yes
-**Design Token Mapping:** Catppuccin Latte/Frappé → shadcn semantic tokens (background, foreground, primary, secondary, muted, accent, destructive, border, input, ring, sidebar, chart)
+**Plans:** 1 plan
 
 **Success Criteria:**
 1. `styles/shadcn.css` 存在，所有 shadcn 语义 token 映射到 Catppuccin 调色板
@@ -51,6 +50,9 @@
 3. shadcn/ui Button 和 Input 在亮色 (Latte) 和暗色 (Frappé) 下显示正确颜色
 4. index.css import 顺序符合文档规定的正确序列
 5. 所有组件 className 仅使用语义 Tailwind class（无硬编码 hex 值）
+
+**Plans:**
+- [ ] 02-01-PLAN.md — Create shadcn.css with 29 token mappings, refactor index.css, visual verification
 
 ---
 
@@ -131,8 +133,8 @@ Phase 4 也可与 Phase 3 并行（互相独立）
 
 | Phase | Status | Started | Completed |
 |-------|--------|---------|-----------|
-| 1 | Planned (1 plan) | — | — |
-| 2 | Not started | — | — |
+| 1 | Complete (1 plan) | 2026-04-29 | 2026-04-29 |
+| 2 | Planned (1 plan) | — | — |
 | 3 | Not started | — | — |
 | 4 | Not started | — | — |
 
