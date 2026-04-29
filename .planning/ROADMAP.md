@@ -32,7 +32,7 @@
 **Risk:** 中 — @variant dark 可能与 .dark class 不兼容
 
 **Plans:**
-- [ ] 01-01-PLAN.md — Add frappe.css import, add verification elements, verify with DevTools, document FLAG-A result
+- [x] 01-01-PLAN.md — Add frappe.css import, add verification elements, verify with DevTools, document FLAG-A result
 
 ---
 
