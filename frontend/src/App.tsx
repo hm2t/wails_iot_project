@@ -14,8 +14,12 @@ function App() {
             <Button variant="outline" onClick={() => setDark(!dark)}>
                 {dark ? '☀️ 切换亮色' : '🌙 切换暗色'}
             </Button>
+            <div className="flex flex-wrap gap-4 mt-8">
+                {/* remove in Phase 2 — ctp-* verification swatches */}
+                <div className="size-20 bg-ctp-base rounded-lg border border-border flex items-center justify-center text-xs">ctp-base</div>
+                <div className="size-20 bg-ctp-mantle rounded-lg border border-border flex items-center justify-center text-xs">ctp-mantle</div>
+                <div className="size-20 bg-ctp-crust rounded-lg border border-border flex items-center justify-center text-xs text-white">ctp-crust</div>
+            </div>
         </div>
-    )
-}
 
 export default App
