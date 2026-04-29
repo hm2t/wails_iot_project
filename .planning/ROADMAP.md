@@ -85,12 +85,17 @@
 
 **Requirements:** STRUCT-04, STRUCT-06, CODE-03
 
+**Plans:** 1 plan
+
 **Success Criteria:**
 1. `frontend/src/components/features/` 目录存在（空，预留）
 2. 所有源文件遵循 kebab-case 命名
 3. shadcn 仅在 devDependencies 中
 4. `wails dev` 无构建错误
 5. `pnpm ls shadcn` 无 peer dependency 警告
+
+**Plans:**
+- [x] 04-01-PLAN.md — Create features/ directory, verify kebab-case naming, move shadcn to devDependencies
 
 ---
 
@@ -141,7 +146,7 @@ Phase 4 也可与 Phase 3 并行（互相独立）
 | 1 | Complete (1 plan) | 2026-04-29 | 2026-04-29 |
 | 2 | Planned (1 plan) | — | — |
 | 3 | Planned (1 plan) | — | — |
-| 4 | Not started | — | — |
+| 4 | Planned (1 plan) | — | — |
 
 ---
 *Roadmap created: 2026-04-29*
