@@ -51,18 +51,18 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | THEME-01 | Phase 1 | Pending |
-| THEME-02 | Phase 1 | Pending |
+| THEME-02 | Phase 2 | Pending |
 | THEME-03 | Phase 1 | Pending |
-| THEME-04 | Phase 1 | Pending |
-| STRUCT-01 | Phase 1 | Pending |
-| STRUCT-02 | Phase 1 | Pending |
-| STRUCT-03 | Phase 1 | Pending |
-| STRUCT-04 | Phase 1 | Pending |
-| STRUCT-05 | Phase 1 | Pending |
-| STRUCT-06 | Phase 1 | Pending |
-| CODE-01 | Phase 1 | Pending |
-| CODE-02 | Phase 1 | Pending |
-| CODE-03 | Phase 1 | Pending |
+| THEME-04 | Phase 2 | Pending |
+| STRUCT-01 | Phase 2 | Pending |
+| STRUCT-02 | Phase 3 | Pending |
+| STRUCT-03 | Phase 3 | Pending |
+| STRUCT-04 | Phase 4 | Pending |
+| STRUCT-05 | Phase 3 | Pending |
+| STRUCT-06 | Phase 4 | Pending |
+| CODE-01 | Phase 3 | Pending |
+| CODE-02 | Phase 2 | Pending |
+| CODE-03 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 13 total
