@@ -385,14 +385,14 @@ frontend/src/
 | A2 | `--destructive-foreground` is not needed by any existing or future shadcn component | Standard Stack | LOW — confirmed by official theming docs [CITED] and existing component grep. If a newer shadcn version adds it, the missing variable would fall through to default (no visual break). |
 | A3 | The `shadcn/tailwind.css` import does not need to be after `./styles/shadcn.css` | Import Order | LOW — shadcn/tailwind.css defines only animations and custom variants, not CSS variables. Order between the two does not matter. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Frappé border/input value: surface1 (`#51576d`) vs surface2 (`#626880`)?**
+1. **Frappé border/input value: surface1 (`#51576d`) vs surface2 (`#626880`)?** — RESOLVED: D-01 confirmed `#626880` for Frappé border/input (surface2). User confirmed via UI-SPEC.
    - What we know: D-01 annotates `--border`/`--input` Frappé as "surface1" but gives `#626880` (surface2). The current index.css uses `#51576d` (surface1). The official Catppuccin Frappé surface1 = `#51576d`, surface2 = `#626880`. [CITED: catppuccin.com/palette]
    - What's unclear: Is `#626880` intentional (choosing surface2 for borders) or a typo (meant `#51576d`)?
    - Recommendation: Flag this for user confirmation. The planner should implement whichever value is confirmed. Use `#626880` (as written in D-01) as default, but add a comment in shadcn.css noting the discrepancy.
 
-2. **Latte primary-foreground value confirmation?**
+2. **Latte primary-foreground value confirmation?** — RESOLVED: D-01 confirmed `#dce0e8` for Latte primary-foreground (crust).
    - What we know: D-01 says `#dce0e8` (crust). Current has `#eff1f5` (base). On blue `#1e66f5` background, crust (`#dce0e8`) provides slightly better contrast.
    - What's unclear: Is crust the intended text color on primary buttons?
    - Recommendation: Low risk — D-01 is explicit. Use `#dce0e8`.
