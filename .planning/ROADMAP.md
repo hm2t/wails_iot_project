@@ -62,6 +62,8 @@
 
 **Requirements:** STRUCT-02, STRUCT-03, STRUCT-05, CODE-01
 
+**Plans:** 1 plan
+
 **UI hint:** yes
 **Tech:** Zustand store + React hook + localStorage 持久化
 
@@ -71,6 +73,9 @@
 3. `hooks/use-theme.ts` 提供 isDark 和 toggle 供任意组件消费
 4. App.tsx 使用 useTheme hook，无内联 useState 管理暗色模式
 5. 主题选择在页面刷新后持久保留
+
+**Plans:**
+- [ ] 03-01-PLAN.md — Create types/theme.ts, stores/theme-store.ts, hooks/use-theme.ts; refactor App.tsx to use useTheme hook
 
 ---
 
@@ -135,7 +140,7 @@ Phase 4 也可与 Phase 3 并行（互相独立）
 |-------|--------|---------|-----------|
 | 1 | Complete (1 plan) | 2026-04-29 | 2026-04-29 |
 | 2 | Planned (1 plan) | — | — |
-| 3 | Not started | — | — |
+| 3 | Planned (1 plan) | — | — |
 | 4 | Not started | — | — |
 
 ---
