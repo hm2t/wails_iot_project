@@ -8,15 +8,15 @@
 ### Theme — Catppuccin Integration
 
 - [ ] **THEME-01**: 导入 `@catppuccin/tailwindcss/frappe.css`，验证 `ctp-*` 工具类可用
-- [ ] **THEME-02**: 将 shadcn/ui 语义设计令牌映射到 Catppuccin 调色板
+- [x] **THEME-02**: 将 shadcn/ui 语义设计令牌映射到 Catppuccin 调色板
   - 亮色模式使用 Latte 色值
   - 暗色模式使用 Frappé 色值
 - [ ] **THEME-03**: 验证 `.dark` class 切换时亮/暗模式正确工作
-- [ ] **THEME-04**: 清理旧的手写 CSS 变量（`index.css` 中重复的 `:root` / `.dark` 块）
+- [x] **THEME-04**: 清理旧的手写 CSS 变量（`index.css` 中重复的 `:root` / `.dark` 块）
 
 ### Structure — 目录优化
 
-- [ ] **STRUCT-01**: 创建 `frontend/src/styles/` 目录，提取 shadcn 语义 token 到 `shadcn.css`
+- [x] **STRUCT-01**: 创建 `frontend/src/styles/` 目录，提取 shadcn 语义 token 到 `shadcn.css`
 - [ ] **STRUCT-02**: 创建 `frontend/src/hooks/` 目录，提取主题逻辑到 `use-theme.ts`
 - [ ] **STRUCT-03**: 创建 `frontend/src/stores/` 目录，添加 `theme-store.ts` (Zustand)
 - [ ] **STRUCT-04**: 创建 `frontend/src/components/features/` 目录（预留业务组件）
@@ -26,7 +26,7 @@
 ### Code — 代码规范化
 
 - [ ] **CODE-01**: `App.tsx` 使用 `useTheme` hook 替代内联 `useState` 主题切换
-- [ ] **CODE-02**: 所有颜色使用语义 Tailwind class（`bg-background`），禁止硬编码 hex 值
+- [x] **CODE-02**: 所有颜色使用语义 Tailwind class（`bg-background`），禁止硬编码 hex 值
 - [ ] **CODE-03**: 将 `shadcn` 从 `dependencies` 移至 `devDependencies`
 
 ## v2 Requirements
@@ -51,17 +51,17 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | THEME-01 | Phase 1 | Pending |
-| THEME-02 | Phase 2 | Pending |
+| THEME-02 | Phase 2 | Complete |
 | THEME-03 | Phase 1 | Pending |
-| THEME-04 | Phase 2 | Pending |
-| STRUCT-01 | Phase 2 | Pending |
+| THEME-04 | Phase 2 | Complete |
+| STRUCT-01 | Phase 2 | Complete |
 | STRUCT-02 | Phase 3 | Pending |
 | STRUCT-03 | Phase 3 | Pending |
 | STRUCT-04 | Phase 4 | Pending |
 | STRUCT-05 | Phase 3 | Pending |
 | STRUCT-06 | Phase 4 | Pending |
 | CODE-01 | Phase 3 | Pending |
-| CODE-02 | Phase 2 | Pending |
+| CODE-02 | Phase 2 | Complete |
 | CODE-03 | Phase 4 | Pending |
 
 **Coverage:**

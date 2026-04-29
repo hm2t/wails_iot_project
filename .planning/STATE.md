@@ -6,7 +6,7 @@ status: ready_to_plan
 last_updated: "2026-04-29T15:02:20.277Z"
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 2
   completed_plans: 1
   percent: 50
@@ -27,8 +27,8 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 2 (shadcn-token-mapping-css-cleanup) — EXECUTING
-Plan: 1 of 1
+Phase: 3
+Plan: Not started
 | Phase | Status | Requirements | Key Risk |
 |-------|--------|-------------|----------|
 | 1 — Catppuccin Import + Verify | Not started | THEME-01, THEME-03 | @variant dark 兼容性 |
