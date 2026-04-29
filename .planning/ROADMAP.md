@@ -9,7 +9,7 @@
 | # | Phase | Goal | Requirements | Success Criteria |
 |---|-------|------|--------------|------------------|
 | 1 | Catppuccin Import + Compatibility Verification | 验证 @catppuccin/tailwindcss 与 .dark class 切换兼容 | THEME-01, THEME-03 | 4 |
-| 2 | shadcn Token Mapping + CSS Cleanup | 完整的 Catppuccin 语义 token 系统，清理旧 CSS | THEME-02, THEME-04, STRUCT-01, CODE-02 | 5 |
+| 2 | shadcn Token Mapping + CSS Cleanup | 1/1 | Complete   | 2026-04-29 |
 | 3 | Theme State Management | 从 App.tsx 中解耦主题状态管理 | STRUCT-02, STRUCT-03, STRUCT-05, CODE-01 | 5 |
 | 4 | Directory Conventions + Package Cleanup | 目录规范 + 命名统一 + package 清理 | STRUCT-04, STRUCT-06, CODE-03 | 5 |
 
@@ -42,7 +42,7 @@
 
 **Requirements:** THEME-02, THEME-04, STRUCT-01, CODE-02
 
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
 **Success Criteria:**
 1. `styles/shadcn.css` 存在，所有 shadcn 语义 token 映射到 Catppuccin 调色板
@@ -52,7 +52,7 @@
 5. 所有组件 className 仅使用语义 Tailwind class（无硬编码 hex 值）
 
 **Plans:**
-- [ ] 02-01-PLAN.md — Create shadcn.css with 29 token mappings, refactor index.css, visual verification
+- [x] 02-01-PLAN.md — Create shadcn.css with 29 token mappings, refactor index.css, visual verification
 
 ---
 
