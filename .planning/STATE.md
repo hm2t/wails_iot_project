@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: ready_to_plan
-last_updated: "2026-04-29T16:11:24.085Z"
+last_updated: "2026-04-29T16:11:53.895Z"
 progress:
   total_phases: 4
   completed_phases: 3
@@ -23,12 +23,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-29)
 
 **Core value:** 提供一套干净、可维护的 Wails + React + Tailwind CSS v4 桌面应用基础架构
-**Current focus:** Phase 3 — theme-state-management
+**Current focus:** Phase 4 — directory-conventions-package-cleanup
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
+Phase: 4 (directory-conventions-package-cleanup) — EXECUTING
+Plan: 1 of 1
 | Phase | Status | Requirements | Key Risk |
 |-------|--------|-------------|----------|
 | 1 — Catppuccin Import + Verify | Not started | THEME-01, THEME-03 | @variant dark 兼容性 |
