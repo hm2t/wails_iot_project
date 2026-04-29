@@ -10,7 +10,7 @@
 |---|-------|------|--------------|------------------|
 | 1 | Catppuccin Import + Compatibility Verification | 验证 @catppuccin/tailwindcss 与 .dark class 切换兼容 | THEME-01, THEME-03 | 4 |
 | 2 | shadcn Token Mapping + CSS Cleanup | 1/1 | Complete    | 2026-04-29 |
-| 3 | Theme State Management | 从 App.tsx 中解耦主题状态管理 | STRUCT-02, STRUCT-03, STRUCT-05, CODE-01 | 5 |
+| 3 | Theme State Management | 1/1 | Complete    | 2026-04-29 |
 | 4 | Directory Conventions + Package Cleanup | 目录规范 + 命名统一 + package 清理 | STRUCT-04, STRUCT-06, CODE-03 | 5 |
 
 ---
@@ -62,7 +62,7 @@
 
 **Requirements:** STRUCT-02, STRUCT-03, STRUCT-05, CODE-01
 
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
 **UI hint:** yes
 **Tech:** Zustand store + React hook + localStorage 持久化
@@ -75,7 +75,7 @@
 5. 主题选择在页面刷新后持久保留
 
 **Plans:**
-- [ ] 03-01-PLAN.md — Create types/theme.ts, stores/theme-store.ts, hooks/use-theme.ts; refactor App.tsx to use useTheme hook
+- [x] 03-01-PLAN.md — Create types/theme.ts, stores/theme-store.ts, hooks/use-theme.ts; refactor App.tsx to use useTheme hook
 
 ---
 

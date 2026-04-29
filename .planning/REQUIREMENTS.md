@@ -17,15 +17,15 @@
 ### Structure — 目录优化
 
 - [x] **STRUCT-01**: 创建 `frontend/src/styles/` 目录，提取 shadcn 语义 token 到 `shadcn.css`
-- [ ] **STRUCT-02**: 创建 `frontend/src/hooks/` 目录，提取主题逻辑到 `use-theme.ts`
-- [ ] **STRUCT-03**: 创建 `frontend/src/stores/` 目录，添加 `theme-store.ts` (Zustand)
+- [x] **STRUCT-02**: 创建 `frontend/src/hooks/` 目录，提取主题逻辑到 `use-theme.ts`
+- [x] **STRUCT-03**: 创建 `frontend/src/stores/` 目录，添加 `theme-store.ts` (Zustand)
 - [ ] **STRUCT-04**: 创建 `frontend/src/components/features/` 目录（预留业务组件）
-- [ ] **STRUCT-05**: 创建 `frontend/src/types/` 目录，添加主题类型定义 `theme.ts`
+- [x] **STRUCT-05**: 创建 `frontend/src/types/` 目录，添加主题类型定义 `theme.ts`
 - [ ] **STRUCT-06**: 所有源文件使用一致的 kebab-case 文件名
 
 ### Code — 代码规范化
 
-- [ ] **CODE-01**: `App.tsx` 使用 `useTheme` hook 替代内联 `useState` 主题切换
+- [x] **CODE-01**: `App.tsx` 使用 `useTheme` hook 替代内联 `useState` 主题切换
 - [x] **CODE-02**: 所有颜色使用语义 Tailwind class（`bg-background`），禁止硬编码 hex 值
 - [ ] **CODE-03**: 将 `shadcn` 从 `dependencies` 移至 `devDependencies`
 
@@ -55,12 +55,12 @@
 | THEME-03 | Phase 1 | Pending |
 | THEME-04 | Phase 2 | Complete |
 | STRUCT-01 | Phase 2 | Complete |
-| STRUCT-02 | Phase 3 | Pending |
-| STRUCT-03 | Phase 3 | Pending |
+| STRUCT-02 | Phase 3 | Complete |
+| STRUCT-03 | Phase 3 | Complete |
 | STRUCT-04 | Phase 4 | Pending |
-| STRUCT-05 | Phase 3 | Pending |
+| STRUCT-05 | Phase 3 | Complete |
 | STRUCT-06 | Phase 4 | Pending |
-| CODE-01 | Phase 3 | Pending |
+| CODE-01 | Phase 3 | Complete |
 | CODE-02 | Phase 2 | Complete |
 | CODE-03 | Phase 4 | Pending |
 
