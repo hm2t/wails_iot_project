@@ -6,10 +6,46 @@ export function ConnectMQTT() {
   return window['go']['main']['App']['ConnectMQTT']();
 }
 
+export function FetchOperationLogs() {
+  return window['go']['main']['App']['FetchOperationLogs']();
+}
+
+export function FetchSensorHistory(arg1) {
+  return window['go']['main']['App']['FetchSensorHistory'](arg1);
+}
+
+export function GetConfig() {
+  return window['go']['main']['App']['GetConfig']();
+}
+
 export function GetInitialState() {
   return window['go']['main']['App']['GetInitialState']();
 }
 
+export function GetMqttStatus() {
+  return window['go']['main']['App']['GetMqttStatus']();
+}
+
+export function ManualReconnect() {
+  return window['go']['main']['App']['ManualReconnect']();
+}
+
+export function SaveAndConnect(arg1) {
+  return window['go']['main']['App']['SaveAndConnect'](arg1);
+}
+
+export function SelectCertificate() {
+  return window['go']['main']['App']['SelectCertificate']();
+}
+
 export function ToggleDevice(arg1, arg2) {
   return window['go']['main']['App']['ToggleDevice'](arg1, arg2);
+}
+
+export function UpdateDeviceName(arg1, arg2) {
+  return window['go']['main']['App']['UpdateDeviceName'](arg1, arg2);
+}
+
+export function UpdateRoomAlias(arg1, arg2) {
+  return window['go']['main']['App']['UpdateRoomAlias'](arg1, arg2);
 }

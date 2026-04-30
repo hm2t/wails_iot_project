@@ -1,4 +1,4 @@
-import { History } from 'lucide-react'
+import { History, Loader2, Smartphone, Cpu, Activity } from 'lucide-react'
 import {
   Drawer,
   DrawerClose,
@@ -11,17 +11,45 @@ import {
 } from '@/components/ui/drawer'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
-
-const mockLogs = [
-  { id: 1, time: '10:24:05', action: '客厅灯光', status: '开启' },
-  { id: 2, time: '10:15:30', action: '厨房温度', status: '24.5℃' },
-  { id: 3, time: '09:45:12', action: '安防系统', status: '撤防' },
-  { id: 4, time: '09:00:00', action: '系统启动', status: '成功' },
-]
+import { Badge } from '@/components/ui/badge'
+import * as React from 'react'
+import { FetchOperationLogs } from '@/../wailsjs/go/main/App'
+import { database } from '@/../wailsjs/go/models'
 
 export function ActivityLogDrawer() {
+  const [logs, setLogs] = React.useState<database.OperationLog[]>([])
+  const [loading, setLoading] = React.useState(false)
+
+  const loadLogs = async () => {
+    setLoading(true)
+    try {
+      const result = await FetchOperationLogs()
+      setLogs(result || [])
+    } catch (err) {
+      console.error('Failed to fetch logs:', err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const getSourceIcon = (source: string) => {
+    switch (source) {
+      case 'APP': return <Smartphone className="h-3 w-3 mr-1" />
+      case 'DEVICE': return <Cpu className="h-3 w-3 mr-1" />
+      default: return <Activity className="h-3 w-3 mr-1" />
+    }
+  }
+
+  const getSourceColor = (source: string) => {
+    switch (source) {
+      case 'APP': return 'bg-blue-500/10 text-blue-500 border-blue-500/20'
+      case 'DEVICE': return 'bg-orange-500/10 text-orange-500 border-orange-500/20'
+      default: return 'bg-muted text-muted-foreground'
+    }
+  }
+
   return (
-    <Drawer>
+    <Drawer onOpenChange={(open) => open && loadLogs()}>
       <DrawerTrigger asChild>
         <button className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground rounded-md hover:bg-accent/50 hover:text-foreground">
           <History className="h-4 w-4" />
@@ -29,24 +57,49 @@ export function ActivityLogDrawer() {
         </button>
       </DrawerTrigger>
       <DrawerContent>
-        <div className="mx-auto w-full max-w-sm">
+        <div className="mx-auto w-full max-w-md">
           <DrawerHeader>
             <DrawerTitle>操作记录</DrawerTitle>
-            <DrawerDescription>查看最近的物联网设备操作和传感器历史。</DrawerDescription>
+            <DrawerDescription>实时监控系统指令来源与状态变更历史。</DrawerDescription>
           </DrawerHeader>
-          <ScrollArea className="h-[300px] px-4">
+          <ScrollArea className="h-[450px] px-4">
             <div className="space-y-4">
-              {mockLogs.map((log) => (
-                <div key={log.id} className="flex justify-between items-center text-sm border-b pb-2 last:border-0">
-                  <div className="flex flex-col">
-                    <span className="font-medium">{log.action}</span>
-                    <span className="text-xs text-muted-foreground">{log.time}</span>
-                  </div>
-                  <span className="text-accent-foreground bg-accent/20 px-2 py-0.5 rounded text-xs">
-                    {log.status}
-                  </span>
+              {loading ? (
+                <div className="flex justify-center py-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                 </div>
-              ))}
+              ) : logs.length === 0 ? (
+                <div className="text-center py-8 text-sm text-muted-foreground">
+                  暂无记录
+                </div>
+              ) : (
+                logs.map((log, idx) => (
+                  <div key={idx} className="flex flex-col gap-1 border-b pb-3 last:border-0">
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline" className={`text-[10px] font-bold px-1.5 h-5 flex items-center ${getSourceColor(log.source)}`}>
+                          {getSourceIcon(log.source)}
+                          {log.source}
+                        </Badge>
+                        <span className="font-semibold text-sm">{log.action}</span>
+                      </div>
+                      <span className="text-[10px] text-muted-foreground tabular-nums">
+                        {new Date(log.createdAt).toLocaleString()}
+                      </span>
+                    </div>
+                    <div className="flex flex-col pl-1">
+                      {log.deviceId && (
+                        <span className="text-[10px] text-primary/80 font-mono">
+                          ID: {log.deviceId}
+                        </span>
+                      )}
+                      <span className="text-xs text-muted-foreground mt-0.5">
+                        {log.detail}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </ScrollArea>
           <DrawerFooter>

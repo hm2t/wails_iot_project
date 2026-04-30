@@ -2,6 +2,9 @@ import * as React from "react"
 import { Thermometer, TrendingUp, TrendingDown, Minus } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
+import { DeviceSettingsDialog } from "./device-settings-dialog"
+import { SensorHistoryDialog } from "./sensor-history-dialog"
+import { useDeviceStore } from "@/stores/device-store"
 
 interface TempCardProps {
   id: string
@@ -11,7 +14,8 @@ interface TempCardProps {
   trend?: string
 }
 
-export function TempCard({ name, room, value, trend = "stable" }: TempCardProps) {
+export const TempCard = React.memo(function TempCard({ id, name, room, value, trend = "stable" }: TempCardProps) {
+  const { getRoomDisplayName } = useDeviceStore()
   // Threshold logic
   const getStatusColor = (temp: number) => {
     if (temp >= 30) return "text-red-500" // Hot
@@ -28,11 +32,15 @@ export function TempCard({ name, room, value, trend = "stable" }: TempCardProps)
   const statusColor = getStatusColor(value)
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
+    <Card className="hover:shadow-md transition-shadow group">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <div className="flex flex-col gap-0.5">
-          <CardTitle className="text-sm font-medium">{name}</CardTitle>
-          {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{room}</p>}
+          <div className="flex items-center gap-1">
+            <CardTitle className="text-sm font-medium pr-1">{name}</CardTitle>
+            <DeviceSettingsDialog id={id} currentName={name} />
+            <SensorHistoryDialog id={id} name={name} currentValue={value} unit="℃" colorClass={statusColor} />
+          </div>
+          {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
         </div>
         <Thermometer className={cn("h-5 w-5", statusColor)} />
       </CardHeader>
@@ -59,4 +67,4 @@ export function TempCard({ name, room, value, trend = "stable" }: TempCardProps)
       </CardContent>
     </Card>
   )
-}
+})

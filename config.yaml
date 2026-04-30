@@ -1,0 +1,8 @@
+address: j876e7e1.ala.cn-hangzhou.emqxsl.cn
+auto_connect: true
+cert_path: certs/emqxsl-ca.crt
+client_id: wails-iot
+password: hmt.
+port: 8883
+system: smart_home
+username: hmt

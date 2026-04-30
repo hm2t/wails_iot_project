@@ -21,4 +21,14 @@
 - Created specialized TempCard and HumidityCard with trend indicators and threshold-based color alerts
 - Established event-driven synchronization between Go backend and React frontend via Wails Bridge and Zustand
 
+## v1.3 Data Insights (Shipped: 2026-05-01)
+
+**Phases completed:** 3 phases, 3 plans
+
+**Key accomplishments:**
+
+- Implemented `FetchSensorHistory` API in Go to query SQLite via GORM, returning up to 120 chronological logs.
+- Integrated `recharts` and created the `SensorChart` component with a responsive AreaChart and dynamic threshold color inheritance.
+- Created `SensorHistoryDialog` component to fetch and display historical data on demand, adding chart trigger icons to sensor cards.
+
 ---

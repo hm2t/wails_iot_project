@@ -5,6 +5,8 @@ import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import { ToggleDevice } from "@/../wailsjs/go/main/App"
+import { DeviceSettingsDialog } from "./device-settings-dialog"
+import { useDeviceStore } from "@/stores/device-store"
 
 interface BulbCardProps {
   id: string
@@ -13,17 +15,22 @@ interface BulbCardProps {
   isOn: boolean
 }
 
-export function BulbCard({ id, name, room, isOn }: BulbCardProps) {
+export const BulbCard = React.memo(function BulbCard({ id, name, room, isOn }: BulbCardProps) {
+  const { getRoomDisplayName } = useDeviceStore()
+  
   const handleToggle = (checked: boolean) => {
     ToggleDevice(id, checked)
   }
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
+    <Card className="hover:shadow-md transition-shadow group">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <div className="flex flex-col gap-0.5">
-          <CardTitle className="text-sm font-medium">{name}</CardTitle>
-          {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{room}</p>}
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-sm font-medium">{name}</CardTitle>
+            <DeviceSettingsDialog id={id} currentName={name} />
+          </div>
+          {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
         </div>
         <Lightbulb 
           className={cn(
@@ -49,4 +56,4 @@ export function BulbCard({ id, name, room, isOn }: BulbCardProps) {
       </CardContent>
     </Card>
   )
-}
+})

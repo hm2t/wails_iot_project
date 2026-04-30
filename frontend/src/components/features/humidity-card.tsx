@@ -2,6 +2,9 @@ import * as React from "react"
 import { Droplets } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
+import { DeviceSettingsDialog } from "./device-settings-dialog"
+import { SensorHistoryDialog } from "./sensor-history-dialog"
+import { useDeviceStore } from "@/stores/device-store"
 
 interface HumidityCardProps {
   id: string
@@ -10,7 +13,8 @@ interface HumidityCardProps {
   value: number // 0-100
 }
 
-export function HumidityCard({ name, room, value }: HumidityCardProps) {
+export const HumidityCard = React.memo(function HumidityCard({ id, name, room, value }: HumidityCardProps) {
+  const { getRoomDisplayName } = useDeviceStore()
   // Threshold logic for progress bar color
   const getProgressColor = (h: number) => {
     if (h < 30) return "bg-yellow-500" // Dry
@@ -21,11 +25,15 @@ export function HumidityCard({ name, room, value }: HumidityCardProps) {
   const progressColor = getProgressColor(value)
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
+    <Card className="hover:shadow-md transition-shadow group">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <div className="flex flex-col gap-0.5">
-          <CardTitle className="text-sm font-medium">{name}</CardTitle>
-          {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{room}</p>}
+          <div className="flex items-center gap-1">
+            <CardTitle className="text-sm font-medium pr-1">{name}</CardTitle>
+            <DeviceSettingsDialog id={id} currentName={name} />
+            <SensorHistoryDialog id={id} name={name} currentValue={value} unit="%" colorClass={progressColor} />
+          </div>
+          {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
         </div>
         <Droplets className="h-5 w-5 text-cyan-500" />
       </CardHeader>
@@ -45,4 +53,4 @@ export function HumidityCard({ name, room, value }: HumidityCardProps) {
       </CardContent>
     </Card>
   )
-}
+})
