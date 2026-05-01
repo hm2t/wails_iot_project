@@ -331,6 +331,16 @@ func (a *App) UpdateDeviceName(id string, name string) error {
 	return database.DB.Save(&device).Error
 }
 
+// UpdateDeviceUnit sets a new unit for a sensor device
+func (a *App) UpdateDeviceUnit(id string, unit string) error {
+	var device database.Device
+	if err := database.DB.Where("id = ?", id).First(&device).Error; err != nil {
+		return err
+	}
+	device.Unit = unit
+	return database.DB.Save(&device).Error
+}
+
 // DeleteDevice removes a device and all its associated logs from the database
 func (a *App) DeleteDevice(id string) error {
 	// 0. Look up device first to get topic info for retained message cleanup
