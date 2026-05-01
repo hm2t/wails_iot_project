@@ -63,6 +63,9 @@ func NewApp() *App {
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
 
+	// 0. Resolve all paths relative to executable directory
+	config.InitPaths()
+
 	// 1. Initialize Database
 	if err := database.InitDB(); err != nil {
 		fmt.Printf("Database init failed: %v\n", err)

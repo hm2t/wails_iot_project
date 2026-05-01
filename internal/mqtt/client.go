@@ -5,6 +5,7 @@ import (
 	"crypto/x509"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -124,6 +125,9 @@ func ParseTopic(topic string) (*TopicInfo, error) {
 }
 
 func (c *Client) createTLSConfig(certPath string) (*tls.Config, error) {
+	if !filepath.IsAbs(certPath) {
+		certPath = filepath.Join(config.ExeDir, certPath)
+	}
 	certFile, err := os.ReadFile(certPath)
 	if err != nil {
 		return nil, err

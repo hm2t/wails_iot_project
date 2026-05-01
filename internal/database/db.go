@@ -3,7 +3,10 @@ package database
 import (
 	"context"
 	"log"
+	"path/filepath"
 	"time"
+
+	"simple_wails/internal/config"
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -48,7 +51,8 @@ var DB *gorm.DB
 
 func InitDB() error {
 	var err error
-	DB, err = gorm.Open(sqlite.Open("iot.db"), &gorm.Config{})
+	dbPath := filepath.Join(config.ExeDir, "iot.db")
+	DB, err = gorm.Open(sqlite.Open(dbPath), &gorm.Config{})
 	if err != nil {
 		return err
 	}

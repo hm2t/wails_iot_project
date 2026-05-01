@@ -21,7 +21,19 @@ type MqttConfig struct {
 
 var (
 	configFileName = "config.yaml"
+	ExeDir         = "" // Set from main.go via InitPaths
 )
+
+func InitPaths() {
+	exe, err := os.Executable()
+	if err == nil {
+		ExeDir = filepath.Dir(exe)
+	}
+	if ExeDir == "" {
+		ExeDir = "."
+	}
+	configFileName = filepath.Join(ExeDir, "config.yaml")
+}
 
 func LoadConfig() (*MqttConfig, error) {
 	viper.SetConfigFile(configFileName)
@@ -69,7 +81,7 @@ func CopyCertificate(srcPath string) (string, error) {
 		return "", nil
 	}
 
-	certDir := "certs"
+	certDir := filepath.Join(ExeDir, "certs")
 	if err := os.MkdirAll(certDir, 0755); err != nil {
 		return "", err
 	}
