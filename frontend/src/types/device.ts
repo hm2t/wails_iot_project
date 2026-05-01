@@ -12,6 +12,7 @@ export interface SensorDevice {
   value: number
   unit: string
   trend: string
+  deviceType: string
 }
 
 export interface Room {
