@@ -12,6 +12,8 @@ export function FetchOperationLogs():Promise<Array<database.OperationLog>>;
 
 export function FetchSensorHistory(arg1:string):Promise<Array<database.SensorLog>>;
 
+export function GetBlacklist():Promise<Array<string>>;
+
 export function GetConfig():Promise<config.MqttConfig>;
 
 export function GetInitialState():Promise<main.AppState>;
@@ -19,6 +21,8 @@ export function GetInitialState():Promise<main.AppState>;
 export function GetMqttStatus():Promise<string>;
 
 export function ManualReconnect():Promise<string>;
+
+export function RemoveFromBlacklist(arg1:string):Promise<void>;
 
 export function SaveAndConnect(arg1:config.MqttConfig):Promise<string>;
 

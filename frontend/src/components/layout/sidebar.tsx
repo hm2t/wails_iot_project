@@ -4,6 +4,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { ActivityLogDrawer } from '@/components/features/activity-log-drawer'
+import { BlacklistPanel } from '@/components/features/blacklist-panel'
 import { RoomSettingsDialog } from '@/components/features/room-settings-dialog'
 import { useDeviceStore } from '@/stores/device-store'
 import * as React from 'react'
@@ -132,6 +133,8 @@ export function Sidebar() {
       </ScrollArea>
 
       <Separator />
+
+      <BlacklistPanel />
 
       <div className="p-4 space-y-1">
         <ActivityLogDrawer />

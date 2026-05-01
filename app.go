@@ -401,6 +401,25 @@ func (a *App) GetMqttStatus() string {
 	return "disconnected"
 }
 
+// GetBlacklist returns all device IDs currently in the deletion blacklist
+func (a *App) GetBlacklist() []string {
+	a.deletedMu.Lock()
+	defer a.deletedMu.Unlock()
+	ids := make([]string, 0, len(a.deletedIDs))
+	for id := range a.deletedIDs {
+		ids = append(ids, id)
+	}
+	return ids
+}
+
+// RemoveFromBlacklist removes a device ID from the blacklist, allowing re-discovery
+func (a *App) RemoveFromBlacklist(id string) {
+	a.deletedMu.Lock()
+	delete(a.deletedIDs, id)
+	a.deletedMu.Unlock()
+	fmt.Printf("Blacklist: removed %s\n", id)
+}
+
 // ManualReconnect attempts to reconnect using existing config
 func (a *App) ManualReconnect() (string, error) {
 	if a.cfg == nil {

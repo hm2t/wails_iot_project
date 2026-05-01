@@ -18,6 +18,10 @@ export function FetchSensorHistory(arg1) {
   return window['go']['main']['App']['FetchSensorHistory'](arg1);
 }
 
+export function GetBlacklist() {
+  return window['go']['main']['App']['GetBlacklist']();
+}
+
 export function GetConfig() {
   return window['go']['main']['App']['GetConfig']();
 }
@@ -32,6 +36,10 @@ export function GetMqttStatus() {
 
 export function ManualReconnect() {
   return window['go']['main']['App']['ManualReconnect']();
+}
+
+export function RemoveFromBlacklist(arg1) {
+  return window['go']['main']['App']['RemoveFromBlacklist'](arg1);
 }
 
 export function SaveAndConnect(arg1) {
