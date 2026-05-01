@@ -62,6 +62,10 @@ export const useDeviceStore = create<DeviceStore>((set, get) => ({
     sensors: state.sensors.map(s => s.id === id ? { ...s, name: newName } : s),
   })),
 
+  updateDeviceUnitLocal: (id: string, newUnit: string) => set((state) => ({
+    sensors: state.sensors.map(s => s.id === id ? { ...s, unit: newUnit } : s),
+  })),
+
   // Room Alias actions
   updateRoomAliasLocal: (location: string, newAlias: string) => set((state) => {
     const exists = state.rooms.some(r => r.location === location);

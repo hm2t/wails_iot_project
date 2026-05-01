@@ -63,6 +63,7 @@ export interface DeviceStore {
   // Robustness & Settings actions
   setMqttStatus: (status: 'connected' | 'disconnected' | 'connecting') => void
   updateDeviceNameLocal: (id: string, newName: string) => void
+  updateDeviceUnitLocal: (id: string, newUnit: string) => void
   updateRoomAliasLocal: (location: string, newAlias: string) => void
   getRoomDisplayName: (location: string) => string
 }
