@@ -6,9 +6,13 @@ import {main} from '../models';
 
 export function ConnectMQTT():Promise<string>;
 
+export function DeleteDevice(arg1:string):Promise<void>;
+
 export function FetchOperationLogs():Promise<Array<database.OperationLog>>;
 
 export function FetchSensorHistory(arg1:string):Promise<Array<database.SensorLog>>;
+
+export function GetBlacklist():Promise<Array<database.BlacklistEntry>>;
 
 export function GetConfig():Promise<config.MqttConfig>;
 
@@ -17,6 +21,10 @@ export function GetInitialState():Promise<main.AppState>;
 export function GetMqttStatus():Promise<string>;
 
 export function ManualReconnect():Promise<string>;
+
+export function RemoveAllFromBlacklist():Promise<void>;
+
+export function RemoveFromBlacklist(arg1:string):Promise<void>;
 
 export function SaveAndConnect(arg1:config.MqttConfig):Promise<string>;
 

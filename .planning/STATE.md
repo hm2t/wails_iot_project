@@ -1,57 +1,65 @@
 ---
 gsd_state_version: 1.0
-milestone: data-insights
-milestone_name: Data Insights
-status: complete
-last_updated: "2026-05-01T03:30:00.000Z"
+milestone: v1.4-device-cleanup
+milestone_name: Device Cleanup
+status: milestone_complete
+last_updated: "2026-05-01T09:39:41.922Z"
 progress:
-  total_phases: 3
-  completed_phases: 3
-  total_plans: 3
-  completed_plans: 3
-  percent: 100
+  total_phases: 6
+  completed_phases: 5
+  total_plans: 6
+  completed_plans: 5
+  percent: 83
 ---
 
 # Project State
 
 **Project:** Simple Wails
 **Updated:** 2026-05-01
-**Milestone:** data-insights — 数据洞察与可视化
+**Milestone:** v1.4-device-cleanup — 设备管理与清理
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-05-01)
 
-**Core value:** 提供设备历史数据的可视化分析能力，帮助用户直观了解环境趋势。
-**Current focus:** Milestone Complete ✓
+**Core value:** 提供灵活地设备生命周期管理，允许用户清理不再需要的设备及其历史数据。
+**Current focus:** Phase 23 — blacklist-v2
 
 ## Current Position
 
-Phase: 17 (Interactive Insight) — COMPLETED
-Plan: 1 of 1 (17-01-PLAN.md)
+Phase: 23
+Plan: Not started
 
 | Phase | Status | Requirements | Key Risk |
 |-------|--------|-------------|----------|
-| 15 — Backend History API | Completed | REQ-DATA-01 | 跨平台的时区解析问题 |
-| 16 — Chart Component | Completed | REQ-DATA-02, 03 | 图表库带来的打包体积增加 |
-| 17 — Interactive Insight | Completed | REQ-DATA-04 | 弹窗重新渲染时的性能 |
-
+| 18 — Backend Deletion | Completed | REQ-MGMT-01 | 数据库外键约束或级联性能 |
+| 19 — UI Management | Completed | REQ-MGMT-02, 03 | 悬浮图标的交互冲突 |
+| 20 — Workflow Sync | Completed | REQ-MGMT-04, 05 | 异步删除导致的状态不一致 |
+| 21 — Trash Icon Reposition | Completed | — | 标题行图标拥挤 |
+| 22 — Blacklist Management | Planned | D-01 ~ D-05 | 后端数据结构的兼容性 |
 
 ## Phase Structure
 
 ```
-Phase 15 ──→ Phase 16 ──→ Phase 17
+Phase 18 ──→ Phase 19 ──→ Phase 20 ──→ Phase 21 ──→ Phase 22
 ```
 
 ## Key Decisions
 
-- **Recharts**: 选择作为折线图绘制的核心库，React 友好且易于自定义。
-- **Dialog Modal**: 数据分析视图将采用弹窗而非整页替换，保持仪表盘的连贯性。
+- **Full Cascade Delete**: 彻底清理设备及其关联的所有日志。
+- **Hover Trigger**: 通过悬浮图标触发删除，保持 UI 简洁。
+- **Auto-Discovery Persistence**: 活跃设备允许被重新发现。
 
 ## Session Continuity
 
-- Active branch: `feature/data-insights`
-- Next step: `/gsd-plan-phase 15`
+- Active branch: `feature/explore`
+- Next step: `/gsd-plan-phase 18`
+
+## Roadmap Evolution
+
+- Phase 21 added: 删除设备的那个垃圾桶图标放在修改设备名称的图标右边 (completed)
+- Phase 22 added: 在界面添加一个黑名单界面，我可以把设备在黑名单中删除 (completed)
+- Phase 23 added: 黑名单持久化到数据库，重构界面替换系统设置入口
 
 ---
-*State updated: 2026-05-01 after data-insights initialization*
+*State updated: 2026-05-01*

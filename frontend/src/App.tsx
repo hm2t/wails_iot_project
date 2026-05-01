@@ -6,7 +6,7 @@ import { TempCard } from '@/components/features/temp-card'
 import { HumidityCard } from '@/components/features/humidity-card'
 import { ShieldCheck, SearchX } from 'lucide-react'
 import { useDeviceStore } from '@/stores/device-store'
-import { GetInitialState } from '@/../wailsjs/go/main/App'
+import { GetInitialState, GetMqttStatus } from '@/../wailsjs/go/main/App'
 import * as runtime from '@/../wailsjs/runtime/runtime'
 
 function App() {
@@ -21,7 +21,8 @@ function App() {
     searchQuery,
     activeCategory,
     activeRoom,
-    setMqttStatus
+    setMqttStatus,
+    removeDevice
   } = useDeviceStore()
   
   const [mqttModalOpen, setMqttModalOpen] = useState(false)
@@ -50,9 +51,12 @@ function App() {
       }
     })
 
-    // 4. Setup event listener for MQTT status
+    // 4. Setup event listener for MQTT status + sync current state
     const unbindStatus = runtime.EventsOn('mqtt_status_changed', (status: any) => {
       setMqttStatus(status)
+    })
+    GetMqttStatus().then((status) => {
+      setMqttStatus(status as 'connected' | 'disconnected' | 'connecting')
     })
 
     // 5. Setup event listener for missing config
@@ -60,13 +64,19 @@ function App() {
       setMqttModalOpen(true)
     })
 
+    // 6. Setup event listener for device deletion
+    const unbindDeleted = runtime.EventsOn('device_deleted', (id: any) => {
+      removeDevice(id as string)
+    })
+
     return () => {
       unbindUpdate()
       unbindDiscovered()
       unbindStatus()
       unbindConfig()
+      unbindDeleted()
     }
-  }, [setInitialState, updateLight, updateSensor, upsertLight, upsertSensor, setMqttStatus])
+  }, [setInitialState, updateLight, updateSensor, upsertLight, upsertSensor, setMqttStatus, removeDevice])
 
   // --- Filtering Logic ---
   const filteredDevices = useMemo(() => {

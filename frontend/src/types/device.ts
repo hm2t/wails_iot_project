@@ -19,6 +19,14 @@ export interface Room {
   alias: string
 }
 
+export interface BlacklistEntry {
+  id: string
+  name: string
+  room: string
+  type: string
+  deletedAt: string
+}
+
 export interface AppState {
   lights: LightDevice[]
   sensors: SensorDevice[]
@@ -44,7 +52,8 @@ export interface DeviceStore {
   updateSensor: (sensor: SensorDevice) => void
   upsertLight: (light: LightDevice) => void
   upsertSensor: (sensor: SensorDevice) => void
-  
+  removeDevice: (id: string) => void
+
   // Filter actions
   setSearchQuery: (query: string) => void
   setActiveCategory: (category: string) => void

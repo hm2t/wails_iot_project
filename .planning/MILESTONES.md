@@ -1,5 +1,20 @@
 # Milestones
 
+## v1.4 Device Cleanup (Shipped: 2026-05-01)
+
+**Phases completed:** 6 phases, 6 plans, 27 tasks
+
+**Key accomplishments:**
+
+- AlertDialog shadcn/ui component, DeleteDeviceDialog with hover-triggered trash icon, and delete integration on all three device cards (BulbCard, TempCard, HumidityCard)
+- Instant store removal via device_deleted Wails event + VERIFICATION.md UAT checklist for re-discovery
+- DeleteDeviceDialog trigger moved from absolute bottom-right positioning to inline in the CardHeader title row, with button size reduced from h-8 w-8 to h-6 w-6 and icon size to h-3 w-3 for visual consistency with the Pencil edit button
+- Executed:
+- Executed:
+- Migrate blacklist from ephemeral memory map to SQLite DB persistence, with sidebar button + Dialog management UI replacing inline BlacklistPanel
+
+---
+
 ## v1.0 项目基础规范化 (Shipped: 2026-04-29)
 
 **Phases completed:** 4 phases, 0 plans, 6 tasks

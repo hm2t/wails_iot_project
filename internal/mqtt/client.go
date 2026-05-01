@@ -5,6 +5,7 @@ import (
 	"crypto/x509"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -85,17 +86,28 @@ func (c *Client) IsConnected() bool {
 }
 
 func (c *Client) Subscribe(topic string, callback mqtt.MessageHandler) error {
-	if token := c.mqttClient.Subscribe(topic, 1, callback); token.Wait() && token.Error() != nil {
-		return token.Error()
+	token := c.mqttClient.Subscribe(topic, 1, callback)
+	if !token.WaitTimeout(5 * time.Second) {
+		return fmt.Errorf("timeout subscribing to topic %s", topic)
 	}
-	return nil
+	return token.Error()
 }
 
 func (c *Client) Publish(topic string, payload interface{}) error {
-	if token := c.mqttClient.Publish(topic, 1, false, payload); token.Wait() && token.Error() != nil {
-		return token.Error()
+	token := c.mqttClient.Publish(topic, 1, false, payload)
+	if !token.WaitTimeout(3 * time.Second) {
+		return fmt.Errorf("timeout publishing to topic %s", topic)
 	}
-	return nil
+	return token.Error()
+}
+
+// ClearRetained clears a retained MQTT message by publishing an empty payload with retain=true
+func (c *Client) ClearRetained(topic string) error {
+	token := c.mqttClient.Publish(topic, 1, true, []byte{})
+	if !token.WaitTimeout(3 * time.Second) {
+		return fmt.Errorf("timeout clearing retained message on topic %s", topic)
+	}
+	return token.Error()
 }
 
 func ParseTopic(topic string) (*TopicInfo, error) {
@@ -113,6 +125,9 @@ func ParseTopic(topic string) (*TopicInfo, error) {
 }
 
 func (c *Client) createTLSConfig(certPath string) (*tls.Config, error) {
+	if !filepath.IsAbs(certPath) {
+		certPath = filepath.Join(config.ExeDir, certPath)
+	}
 	certFile, err := os.ReadFile(certPath)
 	if err != nil {
 		return nil, err

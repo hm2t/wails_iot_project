@@ -6,12 +6,20 @@ export function ConnectMQTT() {
   return window['go']['main']['App']['ConnectMQTT']();
 }
 
+export function DeleteDevice(arg1) {
+  return window['go']['main']['App']['DeleteDevice'](arg1);
+}
+
 export function FetchOperationLogs() {
   return window['go']['main']['App']['FetchOperationLogs']();
 }
 
 export function FetchSensorHistory(arg1) {
   return window['go']['main']['App']['FetchSensorHistory'](arg1);
+}
+
+export function GetBlacklist() {
+  return window['go']['main']['App']['GetBlacklist']();
 }
 
 export function GetConfig() {
@@ -28,6 +36,14 @@ export function GetMqttStatus() {
 
 export function ManualReconnect() {
   return window['go']['main']['App']['ManualReconnect']();
+}
+
+export function RemoveAllFromBlacklist() {
+  return window['go']['main']['App']['RemoveAllFromBlacklist']();
+}
+
+export function RemoveFromBlacklist(arg1) {
+  return window['go']['main']['App']['RemoveFromBlacklist'](arg1);
 }
 
 export function SaveAndConnect(arg1) {

@@ -14,6 +14,7 @@ import (
 
 	mqtt_paho "github.com/eclipse/paho.mqtt.golang"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
+	"gorm.io/gorm"
 )
 
 // Frontend-facing data structures (Bindings)
@@ -58,6 +59,9 @@ func NewApp() *App {
 // startup is called when the app starts.
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
+
+	// 0. Resolve all paths relative to executable directory
+	config.InitPaths()
 
 	// 1. Initialize Database
 	if err := database.InitDB(); err != nil {
@@ -159,6 +163,15 @@ func (a *App) handleLightUpdate(info *mqtt.TopicInfo, payload map[string]interfa
 	result := database.DB.Where("id = ?", info.ID).First(&device)
 
 	if result.Error != nil {
+
+			// Skip re-creation if device is in blacklist
+			var count int64
+			database.DB.Model(&database.BlacklistEntry{}).Where("id = ?", info.ID).Count(&count)
+			if count > 0 {
+				return
+			}
+
+
 		// Discover new device
 		device = database.Device{
 			ID:   info.ID,
@@ -205,6 +218,15 @@ func (a *App) handleSensorUpdate(info *mqtt.TopicInfo, payload map[string]interf
 	result := database.DB.Where("id = ?", info.ID).First(&device)
 
 	if result.Error != nil {
+
+			// Skip re-creation if device is in blacklist
+			var count int64
+			database.DB.Model(&database.BlacklistEntry{}).Where("id = ?", info.ID).Count(&count)
+			if count > 0 {
+				return
+			}
+
+
 		unit := "℃"
 		if strings.Contains(info.Type, "hum") {
 			unit = "%"
@@ -309,12 +331,86 @@ func (a *App) UpdateDeviceName(id string, name string) error {
 	return database.DB.Save(&device).Error
 }
 
+// DeleteDevice removes a device and all its associated logs from the database
+func (a *App) DeleteDevice(id string) error {
+	// 0. Look up device first to get topic info for retained message cleanup
+	var device database.Device
+	if err := database.DB.Where("id = ?", id).First(&device).Error; err != nil {
+		return fmt.Errorf("device not found: %s", id)
+	}
+
+	// 1. Add to blacklist (permanent storage to prevent MQTT re-creation)
+	database.DB.Create(&database.BlacklistEntry{
+		ID:        device.ID,
+		Name:      device.Name,
+		Room:      device.Room,
+		Type:      device.Type,
+		DeletedAt: time.Now(),
+	})
+
+	// 2. Delete from database
+	err := database.DB.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Where("device_id = ?", id).Delete(&database.SensorLog{}).Error; err != nil {
+			return err
+		}
+		if err := tx.Where("device_id = ?", id).Delete(&database.OperationLog{}).Error; err != nil {
+			return err
+		}
+		if err := tx.Where("id = ?", id).Delete(&database.Device{}).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+
+	if err != nil {
+		return fmt.Errorf("failed to delete device %s: %v", id, err)
+	}
+
+	fmt.Printf("DeleteDevice: successfully deleted %s (%s/%s) from database\n", id, device.Room, device.Type)
+
+	// 3. Clear retained MQTT messages asynchronously
+	if a.cfg != nil && a.mqttClient != nil && a.mqttClient.IsConnected() {
+		topic := fmt.Sprintf("%s/%s/%s/%s/state", a.cfg.System, device.Room, device.Type, id)
+		go func() {
+			if clearErr := a.mqttClient.ClearRetained(topic); clearErr != nil {
+				fmt.Printf("Warning: failed to clear retained message for device %s: %v\n", id, clearErr)
+			} else {
+				fmt.Printf("DeleteDevice: cleared retained message for %s\n", id)
+			}
+		}()
+	}
+
+	// 4. Notify frontend
+	runtime.EventsEmit(a.ctx, "device_deleted", id)
+
+	return nil
+}
+
 // GetMqttStatus returns the current connection status
 func (a *App) GetMqttStatus() string {
 	if a.mqttClient.IsConnected() {
 		return "connected"
 	}
 	return "disconnected"
+}
+
+// GetBlacklist returns all deleted devices currently in the blacklist
+func (a *App) GetBlacklist() []database.BlacklistEntry {
+	var entries []database.BlacklistEntry
+	database.DB.Find(&entries)
+	return entries
+}
+
+// RemoveFromBlacklist removes a device ID from the blacklist, allowing re-discovery
+func (a *App) RemoveFromBlacklist(id string) {
+	database.DB.Where("id = ?", id).Delete(&database.BlacklistEntry{})
+	fmt.Printf("Blacklist: removed %s\n", id)
+}
+
+// RemoveAllFromBlacklist removes all entries from the blacklist
+func (a *App) RemoveAllFromBlacklist() {
+	database.DB.Where("1 = 1").Delete(&database.BlacklistEntry{})
+	fmt.Println("Blacklist: cleared all entries")
 }
 
 // ManualReconnect attempts to reconnect using existing config

@@ -3,7 +3,10 @@ package database
 import (
 	"context"
 	"log"
+	"path/filepath"
 	"time"
+
+	"simple_wails/internal/config"
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -44,11 +47,20 @@ type Room struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
+type BlacklistEntry struct {
+	ID        string    `gorm:"primaryKey" json:"id"`
+	Name      string    `json:"name"`
+	Room      string    `json:"room"`
+	Type      string    `json:"type"`
+	DeletedAt time.Time `json:"deletedAt"`
+}
+
 var DB *gorm.DB
 
 func InitDB() error {
 	var err error
-	DB, err = gorm.Open(sqlite.Open("iot.db"), &gorm.Config{})
+	dbPath := filepath.Join(config.ExeDir, "iot.db")
+	DB, err = gorm.Open(sqlite.Open(dbPath), &gorm.Config{})
 	if err != nil {
 		return err
 	}
@@ -59,7 +71,7 @@ func InitDB() error {
 	}
 
 	// Auto Migrate
-	err = DB.AutoMigrate(&Device{}, &SensorLog{}, &OperationLog{}, &Room{})
+	err = DB.AutoMigrate(&Device{}, &SensorLog{}, &OperationLog{}, &Room{}, &BlacklistEntry{})
 	if err != nil {
 		return err
 	}

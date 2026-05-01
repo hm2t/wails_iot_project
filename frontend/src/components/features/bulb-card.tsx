@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import { ToggleDevice } from "@/../wailsjs/go/main/App"
 import { DeviceSettingsDialog } from "./device-settings-dialog"
+import { DeleteDeviceDialog } from "./delete-device-dialog"
 import { useDeviceStore } from "@/stores/device-store"
 
 interface BulbCardProps {
@@ -23,12 +24,13 @@ export const BulbCard = React.memo(function BulbCard({ id, name, room, isOn }: B
   }
 
   return (
-    <Card className="hover:shadow-md transition-shadow group">
+    <Card className="hover:shadow-md transition-shadow group relative">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-center gap-2">
             <CardTitle className="text-sm font-medium">{name}</CardTitle>
             <DeviceSettingsDialog id={id} currentName={name} />
+            <DeleteDeviceDialog id={id} name={name} />
           </div>
           {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
         </div>

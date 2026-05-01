@@ -44,6 +44,11 @@ export const useDeviceStore = create<DeviceStore>((set, get) => ({
     return { sensors: [...state.sensors, sensor] };
   }),
 
+  removeDevice: (id: string) => set((state) => ({
+    lights: state.lights.filter(l => l.id !== id),
+    sensors: state.sensors.filter(s => s.id !== id),
+  })),
+
   // Filter actions implementation
   setSearchQuery: (query: string) => set({ searchQuery: query }),
   setActiveCategory: (category: string) => set({ activeCategory: category }),
