@@ -32,6 +32,7 @@ export const HumidityCard = React.memo(function HumidityCard({ id, name, room, v
           <div className="flex items-center gap-1">
             <CardTitle className="text-sm font-medium pr-1">{name}</CardTitle>
             <DeviceSettingsDialog id={id} currentName={name} />
+            <DeleteDeviceDialog id={id} name={name} />
             <SensorHistoryDialog id={id} name={name} currentValue={value} unit="%" colorClass={progressColor} />
           </div>
           {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
@@ -52,7 +53,6 @@ export const HumidityCard = React.memo(function HumidityCard({ id, name, room, v
           <Progress value={value} className="h-2" indicatorClassName={progressColor} />
         </div>
       </CardContent>
-      <DeleteDeviceDialog id={id} name={name} />
     </Card>
   )
 })
