@@ -75,5 +75,15 @@ Plans:
 Plans:
 - [x] 22-01-PLAN.md — 升级黑名单数据结构 + 丰富面板展示 + 解除确认弹窗 (completed 2026-05-01)
 
+### Phase 23: 黑名单应该是永久的黑名单，保存在数据库里面，我可以手动把他从黑名单中去除，另外，黑名单的界面需要重构，黑名单替换调系统设置，点击黑名单后弹出黑名单界面，在这个界面我可以把设备剔除出黑名单
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 22
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 23 to break down)
+
 ---
 *Roadmap updated: 2026-05-01 for v1.4-Device-Cleanup milestone*

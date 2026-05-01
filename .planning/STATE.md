@@ -58,7 +58,8 @@ Phase 18 ──→ Phase 19 ──→ Phase 20 ──→ Phase 21 ──→ Phas
 ## Roadmap Evolution
 
 - Phase 21 added: 删除设备的那个垃圾桶图标放在修改设备名称的图标右边 (completed)
-- Phase 22 added: 在界面添加一个黑名单界面，我可以把设备在黑名单中删除 (planned)
+- Phase 22 added: 在界面添加一个黑名单界面，我可以把设备在黑名单中删除 (completed)
+- Phase 23 added: 黑名单持久化到数据库，重构界面替换系统设置入口
 
 ---
 *State updated: 2026-05-01*
