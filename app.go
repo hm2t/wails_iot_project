@@ -40,14 +40,6 @@ type AppState struct {
 	Rooms   []database.Room `json:"rooms"`
 }
 
-type BlacklistEntry struct {
-	ID        string    `json:"id"`
-	Name      string    `json:"name"`
-	Room      string    `json:"room"`
-	Type      string    `json:"type"`
-	DeletedAt time.Time `json:"deletedAt"`
-}
-
 // App struct
 type App struct {
 	ctx        context.Context
@@ -55,15 +47,12 @@ type App struct {
 	cfg        *config.MqttConfig
 	mu         sync.Mutex
 	connectMu  sync.Mutex
-	deletedDevices map[string]BlacklistEntry
-	deletedMu  sync.Mutex
 }
 
 // NewApp creates a new App application struct
 func NewApp() *App {
 	return &App{
 		mqttClient: mqtt.NewClient(),
-		deletedDevices: make(map[string]BlacklistEntry),
 	}
 }
 
@@ -175,11 +164,10 @@ func (a *App) handleLightUpdate(info *mqtt.TopicInfo, payload map[string]interfa
 
 	if result.Error != nil {
 
-			// Skip re-creation if device was explicitly deleted by the user
-			a.deletedMu.Lock()
-			_, isDeleted := a.deletedDevices[info.ID]
-			a.deletedMu.Unlock()
-			if isDeleted {
+			// Skip re-creation if device is in blacklist
+			var count int64
+			database.DB.Model(&database.BlacklistEntry{}).Where("id = ?", info.ID).Count(&count)
+			if count > 0 {
 				return
 			}
 
@@ -231,13 +219,12 @@ func (a *App) handleSensorUpdate(info *mqtt.TopicInfo, payload map[string]interf
 
 	if result.Error != nil {
 
-				// Skip re-creation if device was explicitly deleted by the user
-				a.deletedMu.Lock()
-				_, isDeleted := a.deletedDevices[info.ID]
-				a.deletedMu.Unlock()
-				if isDeleted {
-					return
-				}
+			// Skip re-creation if device is in blacklist
+			var count int64
+			database.DB.Model(&database.BlacklistEntry{}).Where("id = ?", info.ID).Count(&count)
+			if count > 0 {
+				return
+			}
 
 
 		unit := "℃"
@@ -352,21 +339,13 @@ func (a *App) DeleteDevice(id string) error {
 		return fmt.Errorf("device not found: %s", id)
 	}
 
-	// 1. Blacklist this device temporarily to prevent immediate MQTT re-creation.
-	//    Auto-expires after 10s so intentional re-discovery works afterwards.
-	a.deletedMu.Lock()
-	a.deletedDevices[id] = BlacklistEntry{
+	// 1. Add to blacklist (permanent storage to prevent MQTT re-creation)
+	database.DB.Create(&database.BlacklistEntry{
 		ID:        device.ID,
 		Name:      device.Name,
 		Room:      device.Room,
 		Type:      device.Type,
 		DeletedAt: time.Now(),
-	}
-	a.deletedMu.Unlock()
-	time.AfterFunc(10*time.Second, func() {
-		a.deletedMu.Lock()
-		delete(a.deletedDevices, id)
-		a.deletedMu.Unlock()
 	})
 
 	// 2. Delete from database
@@ -415,23 +394,23 @@ func (a *App) GetMqttStatus() string {
 	return "disconnected"
 }
 
-// GetBlacklist returns all deleted devices currently in the deletion blacklist
-func (a *App) GetBlacklist() []BlacklistEntry {
-	a.deletedMu.Lock()
-	defer a.deletedMu.Unlock()
-	entries := make([]BlacklistEntry, 0, len(a.deletedDevices))
-	for _, entry := range a.deletedDevices {
-		entries = append(entries, entry)
-	}
+// GetBlacklist returns all deleted devices currently in the blacklist
+func (a *App) GetBlacklist() []database.BlacklistEntry {
+	var entries []database.BlacklistEntry
+	database.DB.Find(&entries)
 	return entries
 }
 
 // RemoveFromBlacklist removes a device ID from the blacklist, allowing re-discovery
 func (a *App) RemoveFromBlacklist(id string) {
-	a.deletedMu.Lock()
-	delete(a.deletedDevices, id)
-	a.deletedMu.Unlock()
+	database.DB.Where("id = ?", id).Delete(&database.BlacklistEntry{})
 	fmt.Printf("Blacklist: removed %s\n", id)
+}
+
+// RemoveAllFromBlacklist removes all entries from the blacklist
+func (a *App) RemoveAllFromBlacklist() {
+	database.DB.Where("1 = 1").Delete(&database.BlacklistEntry{})
+	fmt.Println("Blacklist: cleared all entries")
 }
 
 // ManualReconnect attempts to reconnect using existing config
