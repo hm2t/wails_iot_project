@@ -344,10 +344,16 @@ func (a *App) DeleteDevice(id string) error {
 		return fmt.Errorf("device not found: %s", id)
 	}
 
-	// 1. Mark as deleted BEFORE the transaction to prevent MQTT handler race
+	// 1. Blacklist this device temporarily to prevent immediate MQTT re-creation.
+	//    Auto-expires after 10s so intentional re-discovery works afterwards.
 	a.deletedMu.Lock()
 	a.deletedIDs[id] = true
 	a.deletedMu.Unlock()
+	time.AfterFunc(10*time.Second, func() {
+		a.deletedMu.Lock()
+		delete(a.deletedIDs, id)
+		a.deletedMu.Unlock()
+	})
 
 	// 2. Delete from database
 	err := database.DB.Transaction(func(tx *gorm.DB) error {
