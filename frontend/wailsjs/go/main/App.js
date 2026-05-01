@@ -38,6 +38,10 @@ export function ManualReconnect() {
   return window['go']['main']['App']['ManualReconnect']();
 }
 
+export function RemoveAllFromBlacklist() {
+  return window['go']['main']['App']['RemoveAllFromBlacklist']();
+}
+
 export function RemoveFromBlacklist(arg1) {
   return window['go']['main']['App']['RemoveFromBlacklist'](arg1);
 }
