@@ -48,6 +48,7 @@ type App struct {
 	mu         sync.Mutex
 	connectMu  sync.Mutex
 	deletedIDs map[string]bool
+	deletedMu  sync.Mutex
 }
 
 // NewApp creates a new App application struct
@@ -164,9 +165,9 @@ func (a *App) handleLightUpdate(info *mqtt.TopicInfo, payload map[string]interfa
 	if result.Error != nil {
 
 			// Skip re-creation if device was explicitly deleted by the user
-			a.mu.Lock()
+			a.deletedMu.Lock()
 			isDeleted := a.deletedIDs[info.ID]
-			a.mu.Unlock()
+			a.deletedMu.Unlock()
 			if isDeleted {
 				return
 			}
@@ -341,9 +342,9 @@ func (a *App) DeleteDevice(id string) error {
 	}
 
 	// 1. Mark as deleted BEFORE the transaction to prevent MQTT handler race
-	a.mu.Lock()
+	a.deletedMu.Lock()
 	a.deletedIDs[id] = true
-	a.mu.Unlock()
+	a.deletedMu.Unlock()
 
 	// 2. Delete from database
 	err := database.DB.Transaction(func(tx *gorm.DB) error {
