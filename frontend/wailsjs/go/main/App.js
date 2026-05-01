@@ -62,6 +62,10 @@ export function UpdateDeviceName(arg1, arg2) {
   return window['go']['main']['App']['UpdateDeviceName'](arg1, arg2);
 }
 
+export function UpdateDeviceUnit(arg1, arg2) {
+  return window['go']['main']['App']['UpdateDeviceUnit'](arg1, arg2);
+}
+
 export function UpdateRoomAlias(arg1, arg2) {
   return window['go']['main']['App']['UpdateRoomAlias'](arg1, arg2);
 }

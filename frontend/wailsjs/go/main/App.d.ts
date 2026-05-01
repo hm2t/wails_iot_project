@@ -34,4 +34,6 @@ export function ToggleDevice(arg1:string,arg2:boolean):Promise<void>;
 
 export function UpdateDeviceName(arg1:string,arg2:string):Promise<void>;
 
+export function UpdateDeviceUnit(arg1:string,arg2:string):Promise<void>;
+
 export function UpdateRoomAlias(arg1:string,arg2:string):Promise<void>;
