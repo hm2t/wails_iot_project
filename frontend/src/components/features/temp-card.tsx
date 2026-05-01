@@ -12,10 +12,11 @@ interface TempCardProps {
   name: string
   room?: string
   value: number
+  unit?: string
   trend?: string
 }
 
-export const TempCard = React.memo(function TempCard({ id, name, room, value, trend = "stable" }: TempCardProps) {
+export const TempCard = React.memo(function TempCard({ id, name, room, value, unit = "℃", trend = "stable" }: TempCardProps) {
   const { getRoomDisplayName } = useDeviceStore()
   // Threshold logic
   const getStatusColor = (temp: number) => {
@@ -40,7 +41,7 @@ export const TempCard = React.memo(function TempCard({ id, name, room, value, tr
             <CardTitle className="text-sm font-medium pr-1">{name}</CardTitle>
             <DeviceSettingsDialog id={id} currentName={name} />
             <DeleteDeviceDialog id={id} name={name} />
-            <SensorHistoryDialog id={id} name={name} currentValue={value} unit="℃" colorClass={statusColor} />
+            <SensorHistoryDialog id={id} name={name} currentValue={value} unit={unit} colorClass={statusColor} />
           </div>
           {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
         </div>
@@ -51,7 +52,7 @@ export const TempCard = React.memo(function TempCard({ id, name, room, value, tr
           <div className="flex flex-col">
             <div className="flex items-baseline gap-1">
               <span className="text-2xl font-bold">{value}</span>
-              <span className="text-sm text-muted-foreground font-medium">℃</span>
+              <span className="text-sm text-muted-foreground font-medium">{unit}</span>
             </div>
             <div className="flex items-center gap-1 mt-1">
               <TrendIcon className="h-3 w-3 text-muted-foreground" />
