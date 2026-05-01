@@ -12,28 +12,34 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { UpdateDeviceName } from '@/../wailsjs/go/main/App'
+import { UpdateDeviceName, UpdateDeviceUnit } from '@/../wailsjs/go/main/App'
 import { useDeviceStore } from '@/stores/device-store'
 
 interface DeviceSettingsProps {
   id: string
   currentName: string
+  currentUnit?: string
 }
 
-export function DeviceSettingsDialog({ id, currentName }: DeviceSettingsProps) {
+export function DeviceSettingsDialog({ id, currentName, currentUnit }: DeviceSettingsProps) {
   const [open, setOpen] = React.useState(false)
   const [name, setName] = React.useState(currentName)
+  const [unit, setUnit] = React.useState(currentUnit ?? '')
   const [saving, setSaving] = React.useState(false)
-  const { updateDeviceNameLocal } = useDeviceStore()
+  const { updateDeviceNameLocal, updateDeviceUnitLocal } = useDeviceStore()
 
   const handleSave = async () => {
     setSaving(true)
     try {
       await UpdateDeviceName(id, name)
       updateDeviceNameLocal(id, name)
+      if (currentUnit !== undefined) {
+        await UpdateDeviceUnit(id, unit)
+        updateDeviceUnitLocal(id, unit)
+      }
       setOpen(false)
     } catch (err) {
-      console.error('Failed to update device name:', err)
+      console.error('Failed to update device settings:', err)
     } finally {
       setSaving(false)
     }
@@ -60,13 +66,25 @@ export function DeviceSettingsDialog({ id, currentName }: DeviceSettingsProps) {
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="name" className="text-right">设备名称</Label>
-            <Input 
-              id="name" 
-              value={name} 
+            <Input
+              id="name"
+              value={name}
               onChange={(e) => setName(e.target.value)}
-              className="col-span-3" 
+              className="col-span-3"
             />
           </div>
+          {currentUnit !== undefined && (
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="unit" className="text-right">单位</Label>
+              <Input
+                id="unit"
+                value={unit}
+                onChange={(e) => setUnit(e.target.value)}
+                className="col-span-3"
+                placeholder="如 ℃, %, ℉"
+              />
+            </div>
+          )}
         </div>
         <DialogFooter>
           <Button onClick={handleSave} disabled={saving}>
