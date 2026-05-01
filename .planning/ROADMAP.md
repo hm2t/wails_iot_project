@@ -49,9 +49,11 @@
 | Phase | Status | Started | Completed |
 |-------|--------|---------|-----------|
 | 1-17 | Completed | 2026-04-29 | 2026-05-01 |
-| 18 | Planned | — | — |
-| 19 | Planned | — | — |
-| 20 | Planned | — | — |
+| 18 | Completed | — | — |
+| 19 | Completed | — | — |
+| 20 | Completed | — | — |
+| 21 | Completed | — | 2026-05-01 |
+| 22 | 2/1 | Complete    | 2026-05-01 |
 
 ### Phase 21: 删除设备的那个垃圾桶图标放在修改设备名称的图标右边
 
@@ -65,13 +67,13 @@ Plans:
 
 ### Phase 22: 在界面添加一个黑名单界面，我可以把设备在黑名单中删除
 
-**Goal:** [To be planned]
-**Requirements**: TBD
+**Goal:** 将黑名单从基础 ID 存储升级为结构化数据管理，在黑名单面板中展示设备名称/房间/类型/删除时间，并为解除操作增加二次确认弹窗。
+**Requirements**: D-01, D-02, D-03, D-04, D-05
 **Depends on:** Phase 21
-**Plans:** 0 plans
+**Plans:** 2/1 plans complete
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 22 to break down)
+- [x] 22-01-PLAN.md — 升级黑名单数据结构 + 丰富面板展示 + 解除确认弹窗 (completed 2026-05-01)
 
 ---
 *Roadmap updated: 2026-05-01 for v1.4-Device-Cleanup milestone*
