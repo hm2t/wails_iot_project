@@ -2,15 +2,15 @@
 
 ## What This Is
 
-一个基于 Wails v2 的桌面应用项目，Go 后端 + React 前端（Vite 打包）。目前已完成 UI/UX 模拟原型和后端的 MQTT 持久化逻辑集成，正在进入 **data-insights** 里程碑，旨在实现设备历史数据的可视化分析能力。
+一个基于 Wails v2 的桌面应用项目，Go 后端 + React 前端（Vite 打包）。目前已完成 UI/UX 模拟原型、后端 MQTT 持久化逻辑以及历史数据可视化。正在进入 **device-cleanup** 里程碑，旨在实现设备的删除与管理功能。
 
 ## Core Value
 
-提供一个直观、响应式的家庭物联网设备管理系统，支持真实的设备交互、自动连接配置以及历史数据分析监控。
+提供一个直观、响应式的家庭物联网设备管理系统，支持真实的设备交互、自动连接配置、历史数据分析以及灵活的设备生命周期管理（如删除失效设备）。
 
 ## Current State
 - **Shipped Version**: v1.3 — Data Insights (2026-05-01)
-- **Current Milestone**: Completed
+- **Current Milestone**: v1.4-Device-Cleanup — 设备管理与清理
 
 ## Requirements
 
@@ -44,16 +44,22 @@
 - ✓ 模拟后端 IoT 设备数据流 (IOT-04)
 </details>
 
+### Active (v1.4-Device-Cleanup)
+- [ ] **MGMT-01**: 在 Go 后端实现物理删除设备的 API（支持级联删除日志）。
+- [ ] **MGMT-02**: 在前端卡片集成删除触发器（悬浮显示垃圾桶图标）。
+- [ ] **MGMT-03**: 实现删除确认二次弹窗，防止误操作。
+- [ ] **MGMT-04**: 验证删除后的动态发现逻辑（活跃设备自动重现）。
 
 ## Context
-- **技术栈**: Wails v2, Go 1.23, React 19, Tailwind CSS v4, shadcn/ui, Zustand v5, Recharts (计划).
-- **存储**: SQLite (GORM) 内置了每个传感器的最近 120 条记录。
+- **技术栈**: Wails v2, Go 1.23, React 19, Tailwind CSS v4, shadcn/ui, Zustand v5, Recharts.
+- **存储**: SQLite (GORM)，支持级联删除配置。
 
 ## Key Decisions
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| 采用 Recharts 作为图表库 | React 生态中高度可定制、支持响应式且轻量级的选择。 | — Pending |
-| 弹窗展示图表 (Dialog/Drawer) | 避免主界面网格变得过于拥挤，点击卡片进入沉浸式的分析视图。 | — Pending |
+| 级联物理删除 (Cascade Delete) | 彻底清理数据库，避免产生孤立的日志数据。 | — Approved |
+| 卡片悬浮删除图标 | 保持主界面简洁，仅在需要时露出管理入口。 | — Approved |
+| 允许自动发现 | 简化逻辑，如果设备仍在发布状态，视为有效设备。 | — Approved |
 
 ---
-*Last updated: 2026-05-01 for data-insights milestone*
+*Last updated: 2026-05-01 for v1.4-Device-Cleanup milestone*

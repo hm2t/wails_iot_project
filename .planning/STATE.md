@@ -1,57 +1,58 @@
 ---
 gsd_state_version: 1.0
-milestone: data-insights
-milestone_name: Data Insights
-status: complete
-last_updated: "2026-05-01T03:30:00.000Z"
+milestone: v1.4-device-cleanup
+milestone_name: Device Cleanup
+status: ready_to_plan
+last_updated: "2026-05-01T06:58:59.249Z"
 progress:
   total_phases: 3
-  completed_phases: 3
-  total_plans: 3
-  completed_plans: 3
-  percent: 100
+  completed_phases: 0
+  total_plans: 2
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
 
 **Project:** Simple Wails
 **Updated:** 2026-05-01
-**Milestone:** data-insights — 数据洞察与可视化
+**Milestone:** v1.4-device-cleanup — 设备管理与清理
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-05-01)
 
-**Core value:** 提供设备历史数据的可视化分析能力，帮助用户直观了解环境趋势。
-**Current focus:** Milestone Complete ✓
+**Core value:** 提供灵活地设备生命周期管理，允许用户清理不再需要的设备及其历史数据。
+**Current focus:** Phase 19 — ui-management-interface
 
 ## Current Position
 
-Phase: 17 (Interactive Insight) — COMPLETED
-Plan: 1 of 1 (17-01-PLAN.md)
+Phase: 19 (ui-management-interface) — EXECUTING
+Plan: 1 of 1
 
 | Phase | Status | Requirements | Key Risk |
 |-------|--------|-------------|----------|
-| 15 — Backend History API | Completed | REQ-DATA-01 | 跨平台的时区解析问题 |
-| 16 — Chart Component | Completed | REQ-DATA-02, 03 | 图表库带来的打包体积增加 |
-| 17 — Interactive Insight | Completed | REQ-DATA-04 | 弹窗重新渲染时的性能 |
-
+| 18 — Backend Deletion | Completed | REQ-MGMT-01 | 数据库外键约束或级联性能 |
+| 19 — UI Management | Planned | REQ-MGMT-02, 03 | 悬浮图标的交互冲突 |
+| 20 — Workflow Sync | Planned | REQ-MGMT-04, 05 | 异步删除导致的状态不一致 |
+| 20 — Workflow Sync | Planned | REQ-MGMT-04, 05 | 异步删除导致的状态不一致 |
 
 ## Phase Structure
 
 ```
-Phase 15 ──→ Phase 16 ──→ Phase 17
+Phase 18 ──→ Phase 19 ──→ Phase 20
 ```
 
 ## Key Decisions
 
-- **Recharts**: 选择作为折线图绘制的核心库，React 友好且易于自定义。
-- **Dialog Modal**: 数据分析视图将采用弹窗而非整页替换，保持仪表盘的连贯性。
+- **Full Cascade Delete**: 彻底清理设备及其关联的所有日志。
+- **Hover Trigger**: 通过悬浮图标触发删除，保持 UI 简洁。
+- **Auto-Discovery Persistence**: 活跃设备允许被重新发现。
 
 ## Session Continuity
 
-- Active branch: `feature/data-insights`
-- Next step: `/gsd-plan-phase 15`
+- Active branch: `feature/explore`
+- Next step: `/gsd-plan-phase 18`
 
 ---
-*State updated: 2026-05-01 after data-insights initialization*
+*State updated: 2026-05-01 after device-cleanup initialization*
