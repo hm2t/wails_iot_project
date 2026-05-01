@@ -340,22 +340,22 @@ func (a *App) DeleteDevice(id string) error {
 		return fmt.Errorf("device not found: %s", id)
 	}
 
+	// 1. Mark as deleted BEFORE the transaction to prevent MQTT handler race
+	a.mu.Lock()
+	a.deletedIDs[id] = true
+	a.mu.Unlock()
+
+	// 2. Delete from database
 	err := database.DB.Transaction(func(tx *gorm.DB) error {
-		// 1. Delete sensor logs
 		if err := tx.Where("device_id = ?", id).Delete(&database.SensorLog{}).Error; err != nil {
 			return err
 		}
-
-		// 2. Delete operation logs
 		if err := tx.Where("device_id = ?", id).Delete(&database.OperationLog{}).Error; err != nil {
 			return err
 		}
-
-		// 3. Delete the device itself
 		if err := tx.Where("id = ?", id).Delete(&database.Device{}).Error; err != nil {
 			return err
 		}
-
 		return nil
 	})
 
@@ -363,22 +363,21 @@ func (a *App) DeleteDevice(id string) error {
 		return fmt.Errorf("failed to delete device %s: %v", id, err)
 	}
 
-	// 4. Clear retained MQTT messages asynchronously so the frontend doesn't hang
+	fmt.Printf("DeleteDevice: successfully deleted %s (%s/%s) from database\n", id, device.Room, device.Type)
+
+	// 3. Clear retained MQTT messages asynchronously
 	if a.cfg != nil && a.mqttClient != nil && a.mqttClient.IsConnected() {
 		topic := fmt.Sprintf("%s/%s/%s/%s/state", a.cfg.System, device.Room, device.Type, id)
 		go func() {
 			if clearErr := a.mqttClient.ClearRetained(topic); clearErr != nil {
 				fmt.Printf("Warning: failed to clear retained message for device %s: %v\n", id, clearErr)
+			} else {
+				fmt.Printf("DeleteDevice: cleared retained message for %s\n", id)
 			}
 		}()
 	}
 
-	// 5. Mark as deleted so live MQTT messages won't re-create it
-	a.mu.Lock()
-	a.deletedIDs[id] = true
-	a.mu.Unlock()
-
-	// 6. Notify frontend
+	// 4. Notify frontend
 	runtime.EventsEmit(a.ctx, "device_deleted", id)
 
 	return nil
