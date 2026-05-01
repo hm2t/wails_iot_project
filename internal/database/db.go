@@ -47,6 +47,14 @@ type Room struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
+type BlacklistEntry struct {
+	ID        string    `gorm:"primaryKey" json:"id"`
+	Name      string    `json:"name"`
+	Room      string    `json:"room"`
+	Type      string    `json:"type"`
+	DeletedAt time.Time `json:"deletedAt"`
+}
+
 var DB *gorm.DB
 
 func InitDB() error {
@@ -63,7 +71,7 @@ func InitDB() error {
 	}
 
 	// Auto Migrate
-	err = DB.AutoMigrate(&Device{}, &SensorLog{}, &OperationLog{}, &Room{})
+	err = DB.AutoMigrate(&Device{}, &SensorLog{}, &OperationLog{}, &Room{}, &BlacklistEntry{})
 	if err != nil {
 		return err
 	}
