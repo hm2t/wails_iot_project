@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.4-device-cleanup
 milestone_name: Device Cleanup
 status: milestone_complete
-last_updated: "2026-05-01T09:39:41.922Z"
+last_updated: "2026-05-01T10:02:51.168Z"
 progress:
-  total_phases: 6
-  completed_phases: 5
-  total_plans: 6
+  total_phases: 7
+  completed_phases: 6
+  total_plans: 7
   completed_plans: 5
-  percent: 83
+  percent: 86
 ---
 
 # Project State
@@ -23,11 +23,11 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-01)
 
 **Core value:** 提供灵活地设备生命周期管理，允许用户清理不再需要的设备及其历史数据。
-**Current focus:** Phase 23 — blacklist-v2
+**Current focus:** Phase 24 — sensor-unit-config
 
 ## Current Position
 
-Phase: 23
+Phase: 24
 Plan: Not started
 
 | Phase | Status | Requirements | Key Risk |
