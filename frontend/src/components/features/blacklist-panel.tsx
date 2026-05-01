@@ -34,8 +34,6 @@ export function BlacklistPanel() {
     setConfirmTarget(null)
   }
 
-  if (entries.length === 0 && !open) return null
-
   return (
     <div className="px-3 py-2 border-t border-border">
       <button
