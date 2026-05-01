@@ -26,12 +26,13 @@ type LightDevice struct {
 }
 
 type SensorDevice struct {
-	ID    string  `json:"id"`
-	Name  string  `json:"name"`
-	Room  string  `json:"room"`
-	Value float64 `json:"value"`
-	Unit  string  `json:"unit"`
-	Trend string  `json:"trend"` // "up", "down", "stable"
+	ID         string  `json:"id"`
+	Name       string  `json:"name"`
+	Room       string  `json:"room"`
+	Value      float64 `json:"value"`
+	Unit       string  `json:"unit"`
+	Trend      string  `json:"trend"` // "up", "down", "stable"
+	DeviceType string  `json:"deviceType"`
 }
 
 type AppState struct {
@@ -243,7 +244,7 @@ func (a *App) handleSensorUpdate(info *mqtt.TopicInfo, payload map[string]interf
 		database.DB.Create(&device)
 		runtime.EventsEmit(a.ctx, "device_discovered", map[string]interface{}{
 			"type": "sensor",
-			"data": device,
+			"data": SensorDevice{ID: device.ID, Name: device.Name, Room: device.Room, Value: device.LastValue, Unit: device.Unit, Trend: device.Trend, DeviceType: device.Type},
 		})
 	} else {
 		if value > device.LastValue {
@@ -257,7 +258,7 @@ func (a *App) handleSensorUpdate(info *mqtt.TopicInfo, payload map[string]interf
 		database.DB.Save(&device)
 		runtime.EventsEmit(a.ctx, "device_update", map[string]interface{}{
 			"type": "sensor",
-			"data": SensorDevice{ID: device.ID, Name: device.Name, Room: device.Room, Value: device.LastValue, Unit: device.Unit, Trend: device.Trend},
+			"data": SensorDevice{ID: device.ID, Name: device.Name, Room: device.Room, Value: device.LastValue, Unit: device.Unit, Trend: device.Trend, DeviceType: device.Type},
 		})
 	}
 
@@ -286,12 +287,13 @@ func (a *App) GetInitialState() AppState {
 			})
 		} else {
 			sensors = append(sensors, &SensorDevice{
-				ID:    d.ID,
-				Name:  d.Name,
-				Room:  d.Room,
-				Value: d.LastValue,
-				Unit:  d.Unit,
-				Trend: d.Trend,
+				ID:         d.ID,
+				Name:       d.Name,
+				Room:       d.Room,
+				Value:      d.LastValue,
+				Unit:       d.Unit,
+				Trend:      d.Trend,
+				DeviceType: d.Type,
 			})
 		}
 	}
