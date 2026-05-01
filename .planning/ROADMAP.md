@@ -53,5 +53,15 @@
 | 19 | Planned | — | — |
 | 20 | Planned | — | — |
 
+### Phase 21: 删除设备的那个垃圾桶图标放在修改设备名称的图标右边
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 20
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 21 to break down)
+
 ---
 *Roadmap updated: 2026-05-01 for v1.4-Device-Cleanup milestone*

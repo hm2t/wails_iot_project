@@ -54,5 +54,8 @@ Phase 18 ──→ Phase 19 ──→ Phase 20
 - Active branch: `feature/explore`
 - Next step: `/gsd-plan-phase 18`
 
+## Roadmap Evolution
+- Phase 21 added: 删除设备的那个垃圾桶图标放在修改设备名称的图标右边
+
 ---
-*State updated: 2026-05-01 after device-cleanup initialization*
+*State updated: 2026-05-01*
