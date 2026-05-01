@@ -1,10 +1,10 @@
-import { Home, Lightbulb, Thermometer, Shield, Settings, LayoutDashboard } from 'lucide-react'
+import { Home, Lightbulb, Thermometer, Shield, Settings, LayoutDashboard, ShieldOff } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { ActivityLogDrawer } from '@/components/features/activity-log-drawer'
-import { BlacklistPanel } from '@/components/features/blacklist-panel'
+import { BlacklistDialog } from '@/components/features/blacklist-dialog'
 import { RoomSettingsDialog } from '@/components/features/room-settings-dialog'
 import { useDeviceStore } from '@/stores/device-store'
 import * as React from 'react'
@@ -134,9 +134,13 @@ export function Sidebar() {
 
       <Separator />
 
-      <BlacklistPanel />
-
       <div className="p-4 space-y-1">
+        <BlacklistDialog>
+          <button className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground rounded-md hover:bg-accent/50 hover:text-foreground">
+            <ShieldOff className="h-4 w-4" />
+            黑名单
+          </button>
+        </BlacklistDialog>
         <ActivityLogDrawer />
         <button className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground rounded-md hover:bg-accent/50 hover:text-foreground">
           <Settings className="h-4 w-4" />
