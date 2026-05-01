@@ -363,12 +363,14 @@ func (a *App) DeleteDevice(id string) error {
 		return fmt.Errorf("failed to delete device %s: %v", id, err)
 	}
 
-	// 4. Clear retained MQTT messages so the device won't reappear on restart
+	// 4. Clear retained MQTT messages asynchronously so the frontend doesn't hang
 	if a.cfg != nil && a.mqttClient != nil && a.mqttClient.IsConnected() {
 		topic := fmt.Sprintf("%s/%s/%s/%s/state", a.cfg.System, device.Room, device.Type, id)
-		if clearErr := a.mqttClient.ClearRetained(topic); clearErr != nil {
-			fmt.Printf("Warning: failed to clear retained message for device %s: %v\n", id, clearErr)
-		}
+		go func() {
+			if clearErr := a.mqttClient.ClearRetained(topic); clearErr != nil {
+				fmt.Printf("Warning: failed to clear retained message for device %s: %v\n", id, clearErr)
+			}
+		}()
 	}
 
 	// 5. Mark as deleted so live MQTT messages won't re-create it
