@@ -141,22 +141,24 @@ function App() {
             
             {/* 传感器监控 */}
             {filteredDevices.sensors.map((sensor) => (
-              sensor.unit === '℃' ? (
-                <TempCard 
+              sensor.deviceType === 'temp' ? (
+                <TempCard
                   key={sensor.id}
                   id={sensor.id}
                   name={sensor.name}
                   room={sensor.room}
                   value={sensor.value}
+                  unit={sensor.unit}
                   trend={sensor.trend}
                 />
               ) : (
-                <HumidityCard 
+                <HumidityCard
                   key={sensor.id}
                   id={sensor.id}
                   name={sensor.name}
                   room={sensor.room}
                   value={sensor.value}
+                  unit={sensor.unit}
                 />
               )
             ))}
