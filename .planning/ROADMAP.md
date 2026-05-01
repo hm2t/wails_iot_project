@@ -10,7 +10,7 @@
 |---|-------|------|--------------|--------|
 | 18 | Backend Deletion Logic | 实现 Go 后端的级联删除接口 | REQ-MGMT-01 | Planned |
 | 19 | UI Management Interface | 1/1 | Complete    | 2026-05-01 |
-| 20 | Deletion Workflow Verification | 实现前端状态实时同步并验证动态重发现 | REQ-MGMT-04, 05 | Planned |
+| 20 | Deletion Workflow Verification | 1/1 | Complete    | 2026-05-01 |
 
 ---
 
