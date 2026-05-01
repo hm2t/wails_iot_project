@@ -21,7 +21,8 @@ function App() {
     searchQuery,
     activeCategory,
     activeRoom,
-    setMqttStatus
+    setMqttStatus,
+    removeDevice
   } = useDeviceStore()
   
   const [mqttModalOpen, setMqttModalOpen] = useState(false)
@@ -60,13 +61,19 @@ function App() {
       setMqttModalOpen(true)
     })
 
+    // 6. Setup event listener for device deletion
+    const unbindDeleted = runtime.EventsOn('device_deleted', (id: any) => {
+      removeDevice(id as string)
+    })
+
     return () => {
       unbindUpdate()
       unbindDiscovered()
       unbindStatus()
       unbindConfig()
+      unbindDeleted()
     }
-  }, [setInitialState, updateLight, updateSensor, upsertLight, upsertSensor, setMqttStatus])
+  }, [setInitialState, updateLight, updateSensor, upsertLight, upsertSensor, setMqttStatus, removeDevice])
 
   // --- Filtering Logic ---
   const filteredDevices = useMemo(() => {
