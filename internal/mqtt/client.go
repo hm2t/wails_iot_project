@@ -98,6 +98,14 @@ func (c *Client) Publish(topic string, payload interface{}) error {
 	return nil
 }
 
+// ClearRetained clears a retained MQTT message by publishing an empty payload with retain=true
+func (c *Client) ClearRetained(topic string) error {
+	if token := c.mqttClient.Publish(topic, 1, true, []byte{}); token.Wait() && token.Error() != nil {
+		return token.Error()
+	}
+	return nil
+}
+
 func ParseTopic(topic string) (*TopicInfo, error) {
 	parts := strings.Split(topic, "/")
 	if len(parts) != 5 {

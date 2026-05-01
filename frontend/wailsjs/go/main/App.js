@@ -6,6 +6,10 @@ export function ConnectMQTT() {
   return window['go']['main']['App']['ConnectMQTT']();
 }
 
+export function DeleteDevice(arg1) {
+  return window['go']['main']['App']['DeleteDevice'](arg1);
+}
+
 export function FetchOperationLogs() {
   return window['go']['main']['App']['FetchOperationLogs']();
 }

@@ -14,6 +14,7 @@ import (
 
 	mqtt_paho "github.com/eclipse/paho.mqtt.golang"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
+	"gorm.io/gorm"
 )
 
 // Frontend-facing data structures (Bindings)
@@ -307,6 +308,51 @@ func (a *App) UpdateDeviceName(id string, name string) error {
 	}
 	device.Name = name
 	return database.DB.Save(&device).Error
+}
+
+// DeleteDevice removes a device and all its associated logs from the database
+func (a *App) DeleteDevice(id string) error {
+	// 0. Look up device first to get topic info for retained message cleanup
+	var device database.Device
+	if err := database.DB.Where("id = ?", id).First(&device).Error; err != nil {
+		return fmt.Errorf("device not found: %s", id)
+	}
+
+	err := database.DB.Transaction(func(tx *gorm.DB) error {
+		// 1. Delete sensor logs
+		if err := tx.Where("device_id = ?", id).Delete(&database.SensorLog{}).Error; err != nil {
+			return err
+		}
+
+		// 2. Delete operation logs
+		if err := tx.Where("device_id = ?", id).Delete(&database.OperationLog{}).Error; err != nil {
+			return err
+		}
+
+		// 3. Delete the device itself
+		if err := tx.Where("id = ?", id).Delete(&database.Device{}).Error; err != nil {
+			return err
+		}
+
+		return nil
+	})
+
+	if err != nil {
+		return fmt.Errorf("failed to delete device %s: %v", id, err)
+	}
+
+	// 4. Clear retained MQTT messages so the device won't reappear on restart
+	if a.cfg != nil && a.mqttClient != nil && a.mqttClient.IsConnected() {
+		topic := fmt.Sprintf("%s/%s/%s/%s/state", a.cfg.System, device.Room, device.Type, id)
+		if clearErr := a.mqttClient.ClearRetained(topic); clearErr != nil {
+			fmt.Printf("Warning: failed to clear retained message for device %s: %v\n", id, clearErr)
+		}
+	}
+
+	// 5. Notify frontend
+	runtime.EventsEmit(a.ctx, "device_deleted", id)
+
+	return nil
 }
 
 // GetMqttStatus returns the current connection status
