@@ -19,6 +19,14 @@ export interface Room {
   alias: string
 }
 
+export interface BlacklistEntry {
+  id: string
+  name: string
+  room: string
+  type: string
+  deletedAt: string
+}
+
 export interface AppState {
   lights: LightDevice[]
   sensors: SensorDevice[]
