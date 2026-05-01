@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { DeviceSettingsDialog } from "./device-settings-dialog"
 import { SensorHistoryDialog } from "./sensor-history-dialog"
+import { DeleteDeviceDialog } from "./delete-device-dialog"
 import { useDeviceStore } from "@/stores/device-store"
 
 interface TempCardProps {
@@ -32,7 +33,7 @@ export const TempCard = React.memo(function TempCard({ id, name, room, value, tr
   const statusColor = getStatusColor(value)
 
   return (
-    <Card className="hover:shadow-md transition-shadow group">
+    <Card className="hover:shadow-md transition-shadow group relative">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-center gap-1">
@@ -65,6 +66,7 @@ export const TempCard = React.memo(function TempCard({ id, name, room, value, tr
           )}
         </div>
       </CardContent>
+      <DeleteDeviceDialog id={id} name={name} />
     </Card>
   )
 })
