@@ -12,9 +12,10 @@ interface HumidityCardProps {
   name: string
   room?: string
   value: number // 0-100
+  unit?: string
 }
 
-export const HumidityCard = React.memo(function HumidityCard({ id, name, room, value }: HumidityCardProps) {
+export const HumidityCard = React.memo(function HumidityCard({ id, name, room, value, unit = "%" }: HumidityCardProps) {
   const { getRoomDisplayName } = useDeviceStore()
   // Threshold logic for progress bar color
   const getProgressColor = (h: number) => {
@@ -33,7 +34,7 @@ export const HumidityCard = React.memo(function HumidityCard({ id, name, room, v
             <CardTitle className="text-sm font-medium pr-1">{name}</CardTitle>
             <DeviceSettingsDialog id={id} currentName={name} />
             <DeleteDeviceDialog id={id} name={name} />
-            <SensorHistoryDialog id={id} name={name} currentValue={value} unit="%" colorClass={progressColor} />
+            <SensorHistoryDialog id={id} name={name} currentValue={value} unit={unit} colorClass={progressColor} />
           </div>
           {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
         </div>
@@ -44,7 +45,7 @@ export const HumidityCard = React.memo(function HumidityCard({ id, name, room, v
           <div className="flex items-baseline justify-between">
             <div className="flex items-baseline gap-1">
               <span className="text-2xl font-bold">{value}</span>
-              <span className="text-sm text-muted-foreground font-medium">%</span>
+              <span className="text-sm text-muted-foreground font-medium">{unit}</span>
             </div>
             <span className="text-[10px] text-muted-foreground">
               {value < 30 ? "干燥" : value > 70 ? "潮湿" : "舒适"}
