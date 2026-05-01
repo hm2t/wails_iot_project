@@ -85,5 +85,15 @@ Plans:
 Plans:
 - [x] TBD (run /gsd-plan-phase 23 to break down) (completed 2026-05-01)
 
+### Phase 24: 传感器设备传输数据只传输数据，不传输单位吗，我想要设置他的单位
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 23
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 24 to break down)
+
 ---
 *Roadmap updated: 2026-05-01 for v1.4-Device-Cleanup milestone*
