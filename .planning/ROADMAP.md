@@ -63,5 +63,15 @@
 Plans:
 - [x] TBD (run /gsd-plan-phase 21 to break down) (completed 2026-05-01)
 
+### Phase 22: 在界面添加一个黑名单界面，我可以把设备在黑名单中删除
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 21
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 22 to break down)
+
 ---
 *Roadmap updated: 2026-05-01 for v1.4-Device-Cleanup milestone*
