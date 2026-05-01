@@ -39,6 +39,7 @@ export const TempCard = React.memo(function TempCard({ id, name, room, value, tr
           <div className="flex items-center gap-1">
             <CardTitle className="text-sm font-medium pr-1">{name}</CardTitle>
             <DeviceSettingsDialog id={id} currentName={name} />
+            <DeleteDeviceDialog id={id} name={name} />
             <SensorHistoryDialog id={id} name={name} currentValue={value} unit="℃" colorClass={statusColor} />
           </div>
           {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
@@ -66,7 +67,6 @@ export const TempCard = React.memo(function TempCard({ id, name, room, value, tr
           )}
         </div>
       </CardContent>
-      <DeleteDeviceDialog id={id} name={name} />
     </Card>
   )
 })

@@ -30,6 +30,7 @@ export const BulbCard = React.memo(function BulbCard({ id, name, room, isOn }: B
           <div className="flex items-center gap-2">
             <CardTitle className="text-sm font-medium">{name}</CardTitle>
             <DeviceSettingsDialog id={id} currentName={name} />
+            <DeleteDeviceDialog id={id} name={name} />
           </div>
           {room && <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{getRoomDisplayName(room)}</p>}
         </div>
@@ -55,7 +56,6 @@ export const BulbCard = React.memo(function BulbCard({ id, name, room, isOn }: B
           />
         </div>
       </CardContent>
-      <DeleteDeviceDialog id={id} name={name} />
     </Card>
   )
 })
