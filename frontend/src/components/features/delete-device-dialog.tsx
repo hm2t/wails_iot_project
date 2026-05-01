@@ -2,7 +2,6 @@ import * as React from 'react'
 import { Trash2 } from 'lucide-react'
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -21,22 +20,26 @@ interface DeleteDeviceProps {
 
 export function DeleteDeviceDialog({ id, name }: DeleteDeviceProps) {
   const [open, setOpen] = React.useState(false)
+  const [deleting, setDeleting] = React.useState(false)
 
   const handleDelete = async () => {
+    setDeleting(true)
     try {
       await DeleteDevice(id)
       setOpen(false)
     } catch (err) {
       console.error("Failed to delete device:", err)
+    } finally {
+      setDeleting(false)
     }
   }
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
-        <Button 
-          variant="ghost" 
-          size="icon" 
+        <Button
+          variant="ghost"
+          size="icon"
           className="h-6 w-6 text-destructive hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
           onClick={(e) => {
             e.stopPropagation()
@@ -54,16 +57,17 @@ export function DeleteDeviceDialog({ id, name }: DeleteDeviceProps) {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={(e) => e.stopPropagation()}>取消</AlertDialogCancel>
-          <AlertDialogAction 
-            onClick={(e) => {
+          <AlertDialogCancel disabled={deleting} onClick={(e) => e.stopPropagation()}>取消</AlertDialogCancel>
+          <Button
+            variant="destructive"
+            disabled={deleting}
+            onClick={async (e) => {
               e.stopPropagation()
-              handleDelete()
+              await handleDelete()
             }}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            确认删除
-          </AlertDialogAction>
+            {deleting ? "删除中..." : "确认删除"}
+          </Button>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
