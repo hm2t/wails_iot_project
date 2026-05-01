@@ -47,12 +47,14 @@ type App struct {
 	cfg        *config.MqttConfig
 	mu         sync.Mutex
 	connectMu  sync.Mutex
+	deletedIDs map[string]bool
 }
 
 // NewApp creates a new App application struct
 func NewApp() *App {
 	return &App{
 		mqttClient: mqtt.NewClient(),
+		deletedIDs: make(map[string]bool),
 	}
 }
 
@@ -160,6 +162,16 @@ func (a *App) handleLightUpdate(info *mqtt.TopicInfo, payload map[string]interfa
 	result := database.DB.Where("id = ?", info.ID).First(&device)
 
 	if result.Error != nil {
+
+			// Skip re-creation if device was explicitly deleted by the user
+			a.mu.Lock()
+			isDeleted := a.deletedIDs[info.ID]
+			a.mu.Unlock()
+			if isDeleted {
+				return
+			}
+
+
 		// Discover new device
 		device = database.Device{
 			ID:   info.ID,
@@ -206,6 +218,16 @@ func (a *App) handleSensorUpdate(info *mqtt.TopicInfo, payload map[string]interf
 	result := database.DB.Where("id = ?", info.ID).First(&device)
 
 	if result.Error != nil {
+
+				// Skip re-creation if device was explicitly deleted by the user
+				a.mu.Lock()
+				isDeleted := a.deletedIDs[info.ID]
+				a.mu.Unlock()
+				if isDeleted {
+					return
+				}
+
+
 		unit := "℃"
 		if strings.Contains(info.Type, "hum") {
 			unit = "%"
@@ -349,7 +371,12 @@ func (a *App) DeleteDevice(id string) error {
 		}
 	}
 
-	// 5. Notify frontend
+	// 5. Mark as deleted so live MQTT messages won't re-create it
+	a.mu.Lock()
+	a.deletedIDs[id] = true
+	a.mu.Unlock()
+
+	// 6. Notify frontend
 	runtime.EventsEmit(a.ctx, "device_deleted", id)
 
 	return nil
