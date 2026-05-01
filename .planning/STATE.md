@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.4-device-cleanup
 milestone_name: Device Cleanup
 status: milestone_complete
-last_updated: "2026-05-01T09:28:27.535Z"
+last_updated: "2026-05-01T09:39:41.922Z"
 progress:
   total_phases: 6
   completed_phases: 5
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
   percent: 83
 ---
 

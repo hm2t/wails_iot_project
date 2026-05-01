@@ -9,8 +9,9 @@
 提供一个直观、响应式的家庭物联网设备管理系统，支持真实的设备交互、自动连接配置、历史数据分析以及灵活的设备生命周期管理（如删除失效设备）。
 
 ## Current State
-- **Shipped Version**: v1.3 — Data Insights (2026-05-01)
-- **Current Milestone**: v1.4-Device-Cleanup — 设备管理与清理
+- **Shipped Version**: v1.4 — Device Cleanup (2026-05-01)
+- **Previous**: v1.3 — Data Insights
+- **Next Milestone**: Planning
 
 ## Requirements
 
